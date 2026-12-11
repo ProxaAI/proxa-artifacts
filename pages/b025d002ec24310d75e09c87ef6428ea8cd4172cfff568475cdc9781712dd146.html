@@ -1,0 +1,2247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="proxa-origin" id="proxa-origin" content="https://staging.proxa.com">
+<title>Organizational Map</title>
+<style>
+:root {
+color-scheme: light;
+--bg: #f6f5f1;
+--surface: #ffffff;
+--surface-2: #f0eee8;
+--text: #1c1b18;
+--muted: #5c5a53;
+--border: #dedbd2;
+--grid: #ebe8e0;
+--accent: #2d4a7a;
+--focus: #2d63c8;
+--good: #1f6b3a;
+--good-bg: #e3f1e7;
+--bad: #a12d2d;
+--bad-bg: #f8e3e1;
+--s1: #2d4a7a;
+--s2: #2f7a62;
+--s3: #b4561f;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+color-scheme: dark;
+--bg: #161614;
+--surface: #201f1c;
+--surface-2: #2a2925;
+--text: #edebe4;
+--muted: #b0ada3;
+--border: #3a3833;
+--grid: #2e2d29;
+--accent: #9db7e6;
+--focus: #8fb2ff;
+--good: #8fd6a5;
+--good-bg: #1d3325;
+--bad: #f2a39b;
+--bad-bg: #3d1f1d;
+--s1: #9db7e6;
+--s2: #7ccbb0;
+--s3: #f0a46e;
+}
+}
+:root[data-theme="dark"] {
+color-scheme: dark;
+--bg: #161614;
+--surface: #201f1c;
+--surface-2: #2a2925;
+--text: #edebe4;
+--muted: #b0ada3;
+--border: #3a3833;
+--grid: #2e2d29;
+--accent: #9db7e6;
+--focus: #8fb2ff;
+--good: #8fd6a5;
+--good-bg: #1d3325;
+--bad: #f2a39b;
+--bad-bg: #3d1f1d;
+--s1: #9db7e6;
+--s2: #7ccbb0;
+--s3: #f0a46e;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--text);
+font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { max-width: var(--wrap, 920px); margin: 0 auto; padding: 32px 24px 64px; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+.top-main { min-width: 0; }
+.slot { flex: none; display: flex; align-items: center; gap: 8px; }
+.slot:empty { display: none; }
+.label {
+display: inline-block;
+font-size: 12px;
+font-weight: 600;
+letter-spacing: .04em;
+text-transform: uppercase;
+color: var(--accent);
+border: 1px solid currentColor;
+border-radius: 6px;
+padding: 2px 8px;
+margin-bottom: 12px;
+}
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.01em; }
+.company { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+.desc { margin: 0 0 4px; color: var(--muted); max-width: 70ch; }
+.period { margin: 0; color: var(--muted); font-size: 14px; }
+.notice {
+margin: 20px 0 0;
+padding: 12px 16px;
+border: 1px solid var(--border);
+border-left: 3px solid var(--accent);
+border-radius: 8px;
+background: var(--surface);
+}
+.sec { margin-top: 40px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+h2 { font-size: 20px; line-height: 1.3; margin: 0; }
+h3 { font-size: 15px; margin: 0; }
+.note { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--tile, 220px), 1fr)); gap: 12px; }
+.tile { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tile h3 { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.tile dl { margin: 0; display: grid; gap: 12px; flex: 1; align-content: start; }
+.stat dt { font-size: 12px; color: var(--muted); }
+.stat dd { margin: 0; }
+.stat .v { font-size: 24px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tile .na { margin: 0; font-size: 14px; }
+.tile > .src { align-self: flex-start; margin: 0; }
+.empty, .error {
+margin: 0;
+padding: 16px;
+border: 1px dashed var(--border);
+border-radius: 10px;
+color: var(--muted);
+}
+.error { margin-top: 24px; color: var(--bad); border-color: var(--bad); }
+.src {
+display: inline-block;
+max-width: 100%;
+font-size: 12px;
+line-height: 1.4;
+color: var(--muted);
+background: var(--surface-2);
+border-radius: 6px;
+padding: 2px 8px;
+overflow-wrap: anywhere;
+}
+.src b { font-weight: 600; color: var(--text); }
+.src .glue { white-space: nowrap; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.seg button {
+font: inherit;
+font-size: 14px;
+color: var(--text);
+background: none;
+border: 0;
+border-radius: 999px;
+padding: 4px 14px;
+min-height: 34px;
+cursor: pointer;
+}
+.seg button:hover { background: var(--surface-2); }
+.seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+/* A scroll container is the containing block of what is absolutely positioned inside it (.sr-only text, a hidden
+header), so that scrolls and clips with it and never sits past the page's right edge, widening the page. */
+.scroll { position: relative; overflow-x: auto; }
+table.fig { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.fig th, .fig td { padding: 7px 12px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+.fig thead th { font-size: 12px; font-weight: 600; color: var(--muted); vertical-align: bottom; border-bottom-color: var(--border); }
+.fig th:first-child, .fig td:first-child { text-align: left; }
+.fig tbody th { font-weight: 500; }
+.fig tr:last-child > * { border-bottom: 0; }
+.na { color: var(--muted); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.pill.good { background: var(--good-bg); }
+.pill.bad { background: var(--bad-bg); }
+.pill.na { background: var(--surface-2); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 960px) {
+.stack-wide > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+* { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 600px) {
+.wrap { padding: 20px 16px 48px; }
+.top { flex-direction: column-reverse; gap: 12px; }
+.slot { align-self: flex-end; }
+h1 { font-size: 24px; }
+.company { font-size: 18px; }
+.sec { margin-top: 32px; }
+.seg button { min-height: 40px; }
+.fig th, .fig td { padding: 7px 8px; }
+.stack > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+:root { --wrap: 1200px; --serif: ui-serif, Georgia, Cambria, "Times New Roman", serif; --r: 10px; }
+.top-main { display: flex; flex-direction: column; align-items: flex-start; }
+.top-main .label { order: -2; }
+.top-main .company { order: -1; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.top-main h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 2px 0 0; }
+.top-main .desc, .top-main .period { display: none; }
+.notice { margin-bottom: 20px; }
+.bp { display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px; container: bppage / inline-size; font-size: 15px; }
+.bp-lede { color: var(--muted); margin: 0; max-width: 90ch; }
+.bp-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.bp-navcard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 132px; height: 72px; padding: 8px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: var(--text); font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; cursor: pointer; }
+.bp svg.ic { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bp-navcard:hover { border-color: var(--muted); }
+.bp-navcard[aria-current="page"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.bp-h2 { font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.25; margin: 0 0 6px; }
+.bp-note { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+.bp-note b, .bp-list b { color: var(--text); font-weight: 500; }
+.bp-blockhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.bp-blockhead .bp-h2 { margin: 0; }
+.bp-toggle { display: inline-flex; flex: none; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--surface); }
+.bp-tg { display: inline-flex; align-items: center; border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.bp-tg svg.ic { width: 16px; height: 16px; }
+.bp-tg[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.bp-subnav { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+.bp-subtab { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: transparent; color: var(--muted); padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bp-subtab:hover { color: var(--text); }
+.bp-subtab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); font-weight: 500; }
+.bp-tabbody { margin-top: 16px; }
+.bp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bp-acts > .bp-f { flex: 1 1 180px; }
+.bp-acts > .bp-f:has(> select) { flex-grow: 0; }
+.bp-pill { font-size: 11px; line-height: 1.5; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.bp-pill.is-ok { color: var(--good); border-color: currentColor; }
+.bp-you { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.bp-f { position: relative; display: block; min-width: 0; }
+.bp-f > input, .bp-f > select, .bp-f > textarea, .bp-ta { display: block; width: 100%; min-height: 38px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 11px 10px 5px; font: inherit; font-size: 14px; line-height: 1.4; }
+.bp-f > textarea, .bp-ta { resize: vertical; }
+.bp-f > .bp-you { position: absolute; right: 6px; top: 0; font-size: 9px; pointer-events: none; }
+.bp-f:has(> .bp-you:not([hidden])) > :first-child { box-shadow: inset 3px 0 var(--accent); }
+.bp-form { display: flex; flex-direction: column; gap: 10px; margin: 0 0 16px; }
+.bp-lab { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.is-ask { color: var(--bad); border-color: currentColor; }
+.bp-ibtn.is-ask { width: auto; padding: 0 8px; font-size: 13px; }
+.bp-sumgrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+.bp-glance { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bp-gl-name { font-family: var(--serif); font-size: 18px; font-weight: 400; margin: 0; }
+.bp-gl-tag, .bp-muted { margin: 0; font-size: 13px; color: var(--muted); }
+.bp-kv { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 13px; line-height: 1.4; }
+.bp-kv dt { color: var(--muted); }
+.bp-kv dd { margin: 0; overflow-wrap: anywhere; }
+.bp-sd { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+.bp-ps { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 1px solid var(--border); min-width: 0; }
+.bp-sum .bp-ps { padding-top: 0; border-top: 0; }
+.bp-ps-no { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.bp-ps-h { font-family: var(--serif); font-size: 21px; font-weight: 400; line-height: 1.25; margin: 0; }
+.bp-ps-p { margin: 0; line-height: 1.7; max-width: 72ch; }
+.bp-ps-p.is-empty { color: var(--muted); }
+.bp-figs { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 4px 0 6px; }
+.bp-fig { display: flex; flex-direction: column; gap: 2px; }
+.bp-fig b { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bp-fig span { font-size: 13px; color: var(--muted); }
+.bp-oc { display: block; max-width: 100%; height: auto; overflow: visible; }
+.bp-oc-box rect { fill: none; stroke: var(--border); stroke-width: 1.25; }
+.bp-oc-box.is-accent rect { fill: color-mix(in srgb, var(--text) 5%, transparent); stroke: var(--muted); stroke-width: 1.5; }
+.bp-oc-name { font-size: 13px; font-weight: 500; fill: var(--text); }
+.bp-oc-sub { font-size: 11.5px; fill: var(--muted); }
+.bp-oc-link { fill: none; stroke: var(--border); stroke-width: 1.25; }
+.bp-oc-box.is-link { cursor: pointer; }
+.bp-oc-box.is-link:hover rect, .bp-oc-box.is-link:focus-visible rect { stroke: var(--text); }
+.bp-oc-box.is-link:focus-visible { outline: none; }
+.bp-ocempty, .bp-hempty { padding: 20px; border: 1px dashed var(--border); border-radius: var(--r); background: var(--bg); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--muted); }
+.bp-ocempty-h { margin: 0; font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--text); }
+.bp-ocempty p, .bp-hempty p { margin: 0; }
+.bp-pre { margin: 0; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+.bp-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: var(--r); padding: 6px 10px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.bp-btn:hover, .bp-ibtn:hover, .bp-octw:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+.bp-tablewrap { overflow-x: auto; }
+.bp-table { width: 100%; border-collapse: collapse; }
+.bp-table th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.bp-table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.bp-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-table .dim { color: var(--muted); }
+.bp-table .id { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.bp-grid .bp-table th, .bp-grid .bp-table td { border: 1px solid var(--border); }
+.bp-grid .bp-table td { padding: 0; height: 40px; background: var(--surface); }
+.bp-grid .bp-table td.id { padding: 0 10px; }
+.bp-grid th:nth-child(-n+3) { min-width: 64px; }
+.bp-grid th:nth-child(4) { min-width: 190px; }
+.bp-grid .bp-f { min-width: 140px; }
+.bp-grid .bp-f:has(> select) { min-width: 116px; }
+.bp-grid .bp-f > * { border: 0; border-radius: 0; background: transparent; }
+.bp-grid .bp-f > :focus-visible { outline-offset: -3px; }
+.bp-grid .bp-table td.bp-gact { padding: 0 6px; white-space: nowrap; }
+.bp-gact .bp-ibtn { margin: 0 2px; }
+.bp-grid + .bp-acts { margin-top: 12px; }
+.bp-onto, .bp-onto ul { list-style: none; margin: 0; padding: 0; }
+.bp-onto ul { margin-left: 9px; padding-left: 16px; border-left: 1px solid var(--border); }
+.bp-on-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+.bp-on-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.bp-on-main > .bp-pill { align-self: center; }
+.bp-ocname-in { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.bp-ocroot { font-weight: 500; }
+.bp-octw { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 4px; flex: none; }
+.bp-octw-sp { width: 20px; flex: none; }
+.bp-chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); flex: none; margin: 0 2px; }
+.is-closed > .bp-chev, .is-closed > * > .bp-chev { transform: rotate(-45deg); }
+.bp-link { border: 0; background: none; padding: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bp-hgen { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.bp-hgen-banner { padding: 16px 14px; }
+.bp-sumblock { display: flex; flex-direction: column; gap: 12px; }
+.bp-sumdesc { margin: 0; line-height: 1.6; max-width: 72ch; }
+.bp-hsec { border-top: 1px solid var(--border); }
+.bp-hsec-h { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; text-align: left; padding: 10px 14px; cursor: pointer; font-size: 13px; color: var(--muted); min-width: 0; }
+.bp-hsec-h:hover { color: var(--text); }
+.bp-hsec-label { font-weight: 500; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.bp-hsec-detail { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-hsec-n { margin-left: auto; font-variant-numeric: tabular-nums; }
+.bp-hsec-b { display: flex; flex-direction: column; gap: 2px; padding: 0 14px 12px 34px; }
+.bp-hitem { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; text-align: left; color: var(--text); padding: 7px 6px; border-radius: 6px; min-width: 0; }
+button.bp-hitem { cursor: pointer; }
+button.bp-hitem:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+.bp-hitem-name { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bp-hitem-det { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bp-open { margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.bp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.bp-hcard { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 14px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: var(--text); text-align: left; min-width: 0; }
+button.bp-hcard { cursor: pointer; }
+button.bp-hcard:hover { border-color: color-mix(in srgb, var(--text) 35%, var(--border)); }
+button.bp-hcard:hover .bp-hcard-name { text-decoration: underline; text-underline-offset: 3px; }
+.bp-hcard-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bp-hcard-top svg.ic { width: 15px; height: 15px; }
+.bp-hcard-name { font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.bp-hcard-desc { font-size: 13px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bp-hcard-meta { margin-top: auto; padding-top: 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bp-cards.is-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.bp-cards.is-list > .bp-hcard { flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+.bp-cards.is-list > .bp-hcard:last-child { border-bottom: 0; }
+.bp-cards.is-list .bp-hcard-top { display: contents; }
+.bp-cards.is-list .bp-hcard-name { order: 1; flex: 1 1 auto; min-width: 0; }
+.bp-cards.is-list .bp-hcard-desc { display: none; }
+.bp-cards.is-list .bp-hcard-type { order: 2; }
+.bp-cards.is-list .bp-hcard-meta { order: 3; margin: 0; padding: 0; white-space: nowrap; }
+.bp-list { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; max-width: 78ch; display: flex; flex-direction: column; gap: 4px; }
+.bp-about p { margin: 8px 0 0; line-height: 1.6; max-width: 78ch; }
+.bp-about > .bp-ps-h, .bp-about > .bp-dsec { margin-top: 24px; }
+.bp-docs { display: flex; flex-direction: column; margin-top: 12px; padding: 4px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.bp-doc { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.bp-doc > p, .bp-md > :first-child { margin: 0; }
+.bp-md > * { margin: 12px 0 0; max-width: 78ch; }
+.bp-md h4, .bp-md h5, .bp-md h6 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.3; margin-top: 20px; }
+.bp-md h4 { font-size: 23px; }
+.bp-md code, .bp-ta { font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bp-md code { background: var(--surface-2); border-radius: 4px; padding: 1px 4px; }
+.bp-md a { color: var(--accent); }
+.bp-ta { padding-top: 8px; }
+.bp-scrim { position: fixed; inset: 0; z-index: 20; background: color-mix(in srgb, var(--text) 22%, transparent); }
+.bp-panel { position: fixed; z-index: 21; top: 0; right: 0; bottom: 0; width: min(640px, 100%); display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 24px color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden; animation: bp-in-r .25s ease-out; }
+@keyframes bp-in-r { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+.bp-p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 20px 20px 0; }
+.bp-p-id { display: flex; flex-direction: column; min-width: 0; }
+.bp-p-kind { font-size: 13px; color: var(--muted); }
+.bp-p-name { font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.25; margin: 6px 0 0; overflow-wrap: anywhere; }
+.bp-p-nav { display: flex; align-items: center; gap: 4px; flex: none; }
+.bp-p-pos { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; padding: 0 4px; white-space: nowrap; }
+.bp-ibtn { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: var(--r); width: 28px; height: 28px; line-height: 1; cursor: pointer; }
+.bp-p-body { overflow: auto; padding: 20px; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.bp-dsum { padding: 0 0 20px; }
+.bp-dsec { border-top: 1px solid var(--border); }
+.bp-dsec:last-child { border-bottom: 1px solid var(--border); }
+.bp-dsec-h { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 4px; border: 0; background: transparent; color: var(--text); font-weight: 500; text-align: left; cursor: pointer; }
+.bp-dsec-h:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.bp-dsec-n { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bp-dsec-b { display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 18px 26px; }
+.bp-dfoot { margin-top: 20px; }
+.bp-p-body .bp-table td { white-space: nowrap; }
+.bp-p-body .bp-table td.wrap { white-space: normal; min-width: 180px; }
+.bp-bar { position: fixed; z-index: 15; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(680px, calc(100% - 24px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border: 1px solid var(--text); border-left-width: 4px; border-radius: var(--r); background: var(--surface); box-shadow: 0 6px 24px color-mix(in srgb, var(--text) 18%, transparent); font-size: 14px; }
+.bp-bar > span { flex: 1 1 220px; }
+.bp-bar[inert], [inert] .bp-bar { visibility: hidden; }
+.bp-bar .bp-pre { max-height: 30vh; overflow: auto; }
+@container bppage (max-width: 860px) { .bp-sumgrid { grid-template-columns: minmax(0, 1fr); } }
+@container bppage (max-width: 600px) {
+.bp-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bp-navcard { width: auto; height: auto; min-height: 64px; padding: 8px 4px; font-size: 11px; white-space: normal; line-height: 1.25; }
+.bp-hide-n, .bp-cards.is-list .bp-hcard-meta { display: none; }
+.bp-hsec-b { padding-left: 14px; }
+}
+@media (max-width: 640px) {
+.bp-panel { top: 14vh; width: 100%; border-left: 0; border-top: 1px solid var(--border); border-radius: 16px 16px 0 0; animation-name: bp-in-up; }
+}
+@keyframes bp-in-up { from { transform: translateY(64px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bp-panel { animation: none; } }
+@media print {
+.bp-nav, .bp-toggle, .bp-lede, .bp-bar, .slot { display: none !important; }
+}
+</style>
+<style id="proxa-button-style">
+.px-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+min-height: 36px;
+padding: 6px 14px;
+border: 1px solid var(--border);
+border-radius: 999px;
+background: var(--surface);
+color: var(--text);
+font: inherit;
+font-size: 14px;
+font-weight: 600;
+line-height: 1.2;
+white-space: nowrap;
+cursor: pointer;
+}
+.px-btn:hover { border-color: var(--muted); }
+.px-icon, .px-x { display: inline-grid; place-items: center; flex: none; }
+.px-icon svg, .px-x svg {
+width: 16px;
+height: 16px;
+fill: none;
+stroke: currentColor;
+stroke-width: 2;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+.px-btn:focus-visible, .px-panel :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.px-panel {
+box-sizing: border-box;
+width: min(420px, 100%);
+max-width: 100%;
+height: 100%;
+max-height: 100%;
+margin: 0 0 0 auto;
+padding: 0;
+border: 0;
+border-left: 1px solid var(--border);
+background: var(--surface);
+color: var(--text);
+overflow: auto;
+}
+.px-panel::backdrop { background: rgb(0 0 0 / .45); }
+.px-in { min-height: 100%; padding: 16px 24px 28px; }
+.px-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.px-panel h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+.px-panel h3 { margin: 20px 0 6px; font-size: 15px; line-height: 1.3; }
+.px-panel p, .px-panel ul { margin: 0 0 8px; font-size: 15px; }
+.px-panel ul { padding-left: 20px; }
+.px-panel li + li { margin-top: 4px; }
+.px-panel .px-lead { margin-top: 4px; color: var(--muted); }
+.px-x { width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.px-x:hover { background: var(--surface-2); color: var(--text); }
+.px-msg {
+display: block;
+width: 100%;
+margin: 4px 0 12px;
+padding: 8px 10px;
+resize: vertical;
+font: inherit;
+font-size: 14px;
+color: var(--text);
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: 8px;
+}
+.px-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.px-copy {
+min-height: 40px;
+padding: 8px 16px;
+border: 0;
+border-radius: 999px;
+background: var(--text);
+color: var(--bg);
+font: inherit;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+}
+.px-guide, .px-steps { color: var(--accent); font-weight: 600; }
+.px-guide { font-size: 14px; }
+.px-panel .px-said { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) {
+.px-btn { min-height: 40px; padding: 6px 12px; }
+.px-panel {
+width: 100%;
+height: auto;
+max-height: 88%;
+margin: auto 0 0;
+border-left: 0;
+border-top: 1px solid var(--border);
+border-radius: 16px 16px 0 0;
+}
+.px-in { padding: 12px 16px 24px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="top-main">
+<span class="label" id="label" hidden></span>
+<h1 id="title">Organizational Map</h1>
+<p class="company" id="company" hidden></p>
+<p class="desc" id="desc" hidden></p>
+<p class="period" id="period" hidden></p>
+</div>
+<div class="slot" id="proxa-slot"></div>
+</header>
+<p class="notice" id="notice" hidden></p>
+<main id="main">
+<div class="bp" id="map"></div>
+</main>
+</div>
+<script id="proxa-button">
+(() => {
+'use strict';
+const DEFAULT_ORIGIN = 'https://demo.proxa.com';
+const stated = document.getElementById('proxa-origin')?.getAttribute('content');
+const ORIGIN = /^https:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(stated ?? '')
+? stated
+: DEFAULT_ORIGIN;
+const ADMIN_GUIDE = {
+url: ORIGIN + '/p/mcp/admin',
+text: 'Read the Owner’s guide',
+};
+const PERSONAL_STEPS = {
+url: ORIGIN + '/p/mcp',
+text: 'Connect Proxa to Claude',
+};
+const PROXA_TOOLS = ['getProxaGuidance', 'getTemplate', 'artifactSyncStatus'];
+const LIST_MS = 2000;
+const icon = (path) =>
+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+const MESSAGE =
+'Hi, could you add the Proxa connector to our Claude organization? Teammates can then connect Proxa from Claude with their own Proxa accounts. ' +
+'It takes an Owner of our Claude organization a few minutes, and the guide also covers what the connector can read and how our data stays safe: ' +
+ADMIN_GUIDE.url;
+function h(tag, attrs, ...kids) {
+const n = document.createElement(tag);
+for (const k in attrs) n.setAttribute(k, attrs[k]);
+n.append(...kids);
+return n;
+}
+async function hasProxa() {
+const runtime = globalThis.claude;
+if (!runtime || typeof runtime.use !== 'function') return false;
+const listed = (async () => {
+const mcp = await runtime.use('mcp');
+const list = mcp ? await mcp.listTools() : null;
+const servers = list && Array.isArray(list.servers) ? list.servers : [];
+return servers.some(
+(s) =>
+s &&
+s.kind !== 'artifact' &&
+s.authStatus === 'connected' &&
+Array.isArray(s.tools) &&
+s.tools.some((t) => t && PROXA_TOOLS.includes(t.name)),
+);
+})();
+let timer;
+try {
+return (
+(await Promise.race([
+listed,
+new Promise((done) => (timer = setTimeout(done, LIST_MS, false))),
+])) === true
+);
+} catch {
+return false;
+} finally {
+clearTimeout(timer);
+}
+}
+const slot = document.getElementById('proxa-slot');
+if (slot) {
+const button = h('button', {
+type: 'button',
+class: 'px-btn',
+'aria-haspopup': 'dialog',
+'aria-expanded': 'false',
+'aria-controls': 'px-panel',
+});
+const mark = h('span', { class: 'px-icon' });
+mark.innerHTML = icon(
+'M3 12a9 9 0 0 1 15.7-6L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.7 6L3 16M8 16H3v5',
+);
+button.append(mark, 'Sync with Proxa');
+slot.append(button);
+const close = h('button', {
+type: 'button',
+class: 'px-x',
+'aria-label': 'Close',
+});
+close.innerHTML = icon('M18 6 6 18M6 6l12 12');
+const message = h('textarea', {
+class: 'px-msg',
+rows: '7',
+'aria-label': 'Message for your admin',
+});
+message.value = MESSAGE;
+const copy = h(
+'button',
+{ type: 'button', class: 'px-copy' },
+'Copy message for your admin',
+);
+const said = h('p', {
+class: 'px-said',
+role: 'status',
+'aria-live': 'polite',
+});
+const link = (className, { url, text }) =>
+h(
+'a',
+{ class: className, href: url, target: '_blank', rel: 'noopener' },
+text,
+);
+const off = h(
+'div',
+{ class: 'px-off' },
+h('p', { class: 'px-lead' }, 'This page isn’t connected to Proxa yet.'),
+h('h3', {}, 'What you have now'),
+h(
+'p',
+{},
+'This copy is yours alone. A colleague’s copy doesn’t see your changes, and nothing keeps the two in step.',
+),
+h('h3', {}, 'What Proxa adds'),
+h(
+'ul',
+{},
+h(
+'li',
+{},
+'One place for the data behind every artifact your team makes.',
+),
+h(
+'li',
+{},
+'A view of what changed between your copy and a colleague’s.',
+),
+h('li', {}, 'Room for models and files too big for a Claude artifact.'),
+h('li', {}, 'Your admin decides who can see and change what.'),
+),
+h('h3', {}, 'Already connected Proxa in Claude?'),
+h('p', {}, 'Ask Claude to save this artifact to Proxa.'),
+h('h3', {}, 'Not connected yet?'),
+h(
+'p',
+{},
+'On Claude Free, Pro, Max or Ultra, you add Proxa yourself: ',
+link('px-steps', PERSONAL_STEPS),
+'.',
+),
+h(
+'p',
+{},
+'On Claude Team or Enterprise, an Owner of your Claude organization adds Proxa once, then you connect it in Claude under Customize, Connectors. Not an Owner? Send this to one:',
+),
+message,
+h('div', { class: 'px-acts' }, copy, link('px-guide', ADMIN_GUIDE)),
+said,
+);
+const on = h(
+'div',
+{ class: 'px-on' },
+h('p', { class: 'px-lead' }, 'Proxa is connected to your Claude.'),
+h(
+'p',
+{},
+'This page doesn’t sync with Proxa yet. To keep a copy of it in Proxa, ask Claude to save this artifact to Proxa.',
+),
+);
+const panel = h(
+'dialog',
+{ id: 'px-panel', class: 'px-panel', 'aria-labelledby': 'px-title' },
+h(
+'div',
+{ class: 'px-in' },
+h(
+'div',
+{ class: 'px-head' },
+h('h2', { id: 'px-title' }, 'Sync with Proxa'),
+close,
+),
+off,
+on,
+),
+);
+document.body.append(panel);
+let asking = false;
+button.addEventListener('click', async () => {
+if (asking || panel.open) return;
+asking = true;
+const connected = await hasProxa();
+asking = false;
+off.hidden = connected;
+on.hidden = !connected;
+said.textContent = '';
+panel.showModal();
+button.setAttribute('aria-expanded', 'true');
+close.focus();
+});
+panel.addEventListener('close', () => {
+button.setAttribute('aria-expanded', 'false');
+button.focus();
+});
+close.addEventListener('click', () => panel.close());
+panel.addEventListener('click', (e) => {
+if (e.target === panel) panel.close();
+});
+copy.addEventListener('click', async () => {
+let copied = false;
+try {
+await navigator.clipboard.writeText(message.value);
+copied = true;
+} catch {
+message.focus();
+message.select();
+try {
+copied = document.execCommand('copy');
+} catch {}
+}
+said.textContent = copied
+? 'Copied. Paste it into an email or a chat to your admin.'
+: 'This page may not copy. The message is selected: copy it with your keyboard.';
+});
+}
+})();
+</script>
+<script type="application/json" id="proxa-sample-data">
+{
+"template":"organization",
+"version":1,
+"title":"Organizational Map",
+"company":{"name":"Acme","description":"Provides business supplies, managed print services, and workplace technology solutions to small and mid-sized enterprises across the UK.","industry":"general business: a mid-sized company selling products and services to other businesses","currency":"GBP","moneyScale":1,"fiscalYearEndMonth":12,"periods":{"first":"2022-07","last":"2026-06"},"sample":true},
+"dataset":1,
+"collections":{
+"sites":[{"id":"site:leeds_hq","name":"Leeds HQ","fte":42,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"site:manchester_regional_office","name":"Manchester Regional Office","fte":8,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"site:birmingham_distribution_centre","name":"Birmingham Distribution Centre","fte":57,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"site:bristol_sales_office","name":"Bristol Sales Office","fte":30,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}}],
+"legalEntities":[{"id":"entity:holdings","name":"Acme Holdings Limited","legalForm":"a private company limited by shares","jurisdiction":"England and Wales","registry":"Companies House","registrationNumber":"08496573","incorporatedOn":"2021-08-15","parent":null,"heldByParentPercent":null,"source":{"file":"Group structure.docx","location":"Companies of the group"}},{"id":"entity:company","name":"Acme Limited","legalForm":"a private company limited by shares","jurisdiction":"England and Wales","registry":"Companies House","registrationNumber":"01618850","incorporatedOn":"2014-09-16","parent":{"id":"entity:holdings","name":"Acme Holdings Limited"},"heldByParentPercent":100,"source":{"file":"Group structure.docx","location":"Companies of the group"}}],
+"shareholders":[{"id":"shareholder:founder","name":"Thomas Wu","person":{"id":"person:founder","name":"Thomas Wu"},"of":{"id":"entity:holdings","name":"Acme Holdings Limited"},"heldPercent":60,"source":{"file":"Group structure.docx","location":"Shareholders"}},{"id":"shareholder:investor","name":"Oakmere Capital Partners III LP","person":null,"of":{"id":"entity:holdings","name":"Acme Holdings Limited"},"heldPercent":20,"source":{"file":"Group structure.docx","location":"Shareholders"}},{"id":"shareholder:partner","name":"James Porter","person":{"id":"person:sales","name":"James Porter"},"of":{"id":"entity:holdings","name":"Acme Holdings Limited"},"heldPercent":10,"source":{"file":"Group structure.docx","location":"Shareholders"}},{"id":"shareholder:trust","name":"Acme Employee Benefit Trust","person":null,"of":{"id":"entity:holdings","name":"Acme Holdings Limited"},"heldPercent":10,"source":{"file":"Group structure.docx","location":"Shareholders"}}],
+"people":[
+{"id":"person:founder","name":"Thomas Wu","title":"Chief People Officer","team":null,"manager":null,"director":true,"boardRole":"chair of the board","source":{"file":"Org chart.docx","location":"Directors and senior management"}},
+{"id":"person:finance","name":"Margaret Chen","title":"CFO","team":null,"manager":{"id":"person:founder","name":"Thomas Wu"},"director":true,"boardRole":"director","source":{"file":"Org chart.docx","location":"Directors and senior management"}},
+{"id":"person:operations","name":"Elena Vasquez","title":"Director of Operations","team":{"id":"team:operations","name":"Operations"},"manager":{"id":"person:founder","name":"Thomas Wu"},"director":false,"boardRole":null,"source":{"file":"Org chart.docx","location":"Directors and senior management"}},
+{"id":"person:sales","name":"James Porter","title":"VP of Sales","team":null,"manager":{"id":"person:founder","name":"Thomas Wu"},"director":true,"boardRole":"director","source":{"file":"Org chart.docx","location":"Directors and senior management"}},
+{"id":"person:project-1","name":"David Rodriguez","title":null,"team":null,"manager":null,"director":null,"boardRole":null,"source":{"file":"Project portfolio status report.docx","location":"Finance system upgrade"}}
+],
+"teams":[{"id":"team:sales","name":"Sales","fte":49,"lead":null,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"team:operations","name":"Operations","fte":42,"lead":{"id":"person:operations","name":"Elena Vasquez"},"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"team:technology","name":"Technology","fte":29,"lead":null,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},{"id":"team:g_a","name":"G&A","fte":17,"lead":null,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}}],
+"workforce":{"asOf":"2026-06","totalFte":137,"openRoles":4,"plannedHires":9,"annualPayroll":6114000,"source":{"file":"Org chart.docx","location":"Headcount: how many people it employs, by team and site"}},
+"customers":[{"id":"customer:contract_0","name":"Kingsway Group Limited","attributes":[],"source":{"file":"Master services agreement.docx","location":"Parties"}}],
+"suppliers":[{"id":"supplier:supply_0","name":"Riverside Trading Limited","attributes":[],"source":{"file":"Supply agreement.docx","location":"Parties"}}],
+"projects":[
+{
+"id":"project:kingsway_group_limited_expansion",
+"name":"Kingsway Group Limited expansion",
+"purpose":"Extend the service to more of the customer's sites and teams under the contract already signed.",
+"status":"active",
+"health":"on_track",
+"sponsor":{"id":"person:sales","name":"James Porter"},
+"owner":{"id":"person:operations","name":"Elena Vasquez"},
+"customer":{"id":"customer:contract_0","name":"Kingsway Group Limited"},
+"contract":{"id":"contract:contract_0","name":"Master services agreement"},
+"startOn":"2025-10-21",
+"dueOn":"2026-09-13",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":75,
+"milestones":[{"id":"milestone:kingsway_group_limited_expansion-expansion_scope_agreed","name":"Expansion scope agreed","dueOn":"2025-10-21","doneOn":"2025-10-21","status":"done"},{"id":"milestone:kingsway_group_limited_expansion-first_new_teams_served","name":"First new teams served","dueOn":"2026-04-21","doneOn":"2026-04-21","status":"done"},{"id":"milestone:kingsway_group_limited_expansion-expansion_complete","name":"Expansion complete","dueOn":"2026-09-13","doneOn":null,"status":"in_progress"}],
+"deliverables":[{"id":"deliverable:kingsway_group_limited_expansion-expansion_plan","name":"Expansion plan","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2025-10-21","status":"done"},{"id":"deliverable:kingsway_group_limited_expansion-updated_service_schedule","name":"Updated service schedule","owner":{"id":"person:operations","name":"Elena Vasquez"},"dueOn":"2026-04-18","status":"done"},{"id":"deliverable:kingsway_group_limited_expansion-customer_review","name":"Customer review","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-09-10","status":"not_started"}],
+"risks":[{"id":"risk:kingsway_group_limited_expansion-the_customer_s_own_team_may","summary":"The customer's own team may not be ready to test on time.","likelihood":"low","impact":"medium","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Agree the test dates with the customer's project lead and hold a weekly check-in."},{"id":"risk:kingsway_group_limited_expansion-the_customer_may_ask_for_more","summary":"The customer may ask for more than the contract covers.","likelihood":"high","impact":"low","owner":{"id":"person:sales","name":"James Porter"},"mitigation":"Log every change request and agree any change in writing before work starts."}],
+"decisions":[{"id":"decision:kingsway_group_limited_expansion-whether_to_add_the_customer_s","question":"Whether to add the customer's other sites to this project or start a second project for them.","decider":{"id":"person:sales","name":"James Porter"},"neededBy":"2026-07-01"}],
+"source":{"file":"Project portfolio status report.docx","location":"Kingsway Group Limited expansion"}
+},
+{
+"id":"project:finance_system_upgrade",
+"name":"Finance system upgrade",
+"purpose":"Move invoicing and the monthly close onto the upgraded accounting system.",
+"status":"done",
+"health":null,
+"sponsor":{"id":"person:founder","name":"Thomas Wu"},
+"owner":{"id":"person:finance","name":"Margaret Chen"},
+"customer":null,
+"contract":null,
+"startOn":"2025-07-06",
+"dueOn":"2026-01-02",
+"completedOn":"2026-01-02",
+"budget":null,
+"spent":null,
+"percentComplete":100,
+"milestones":[{"id":"milestone:finance_system_upgrade-system_chosen","name":"System chosen","dueOn":"2025-07-06","doneOn":"2025-07-06","status":"done"},{"id":"milestone:finance_system_upgrade-data_moved_and_tested","name":"Data moved and tested","dueOn":"2025-10-09","doneOn":"2025-10-09","status":"done"},{"id":"milestone:finance_system_upgrade-go_live","name":"Go-live","dueOn":"2026-01-02","doneOn":"2026-01-02","status":"done"}],
+"deliverables":[{"id":"deliverable:finance_system_upgrade-requirements_and_choice_of_supplier","name":"Requirements and choice of supplier","owner":{"id":"person:finance","name":"Margaret Chen"},"dueOn":"2025-07-06","status":"done"},{"id":"deliverable:finance_system_upgrade-data_migration_plan","name":"Data migration plan","owner":{"id":"person:project-1","name":"David Rodriguez"},"dueOn":"2025-10-07","status":"done"},{"id":"deliverable:finance_system_upgrade-staff_training","name":"Staff training","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2026-01-01","status":"done"}],
+"risks":[],
+"decisions":[],
+"source":{"file":"Project portfolio status report.docx","location":"Finance system upgrade"}
+},
+{
+"id":"project:leeds_site_expansion",
+"name":"Leeds site expansion",
+"purpose":"Add space and capacity at the site for the growth the plan expects.",
+"status":"active",
+"health":"off_track",
+"sponsor":{"id":"person:founder","name":"Thomas Wu"},
+"owner":{"id":"person:operations","name":"Elena Vasquez"},
+"customer":null,
+"contract":null,
+"startOn":"2026-03-03",
+"dueOn":"2026-11-05",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":35,
+"milestones":[{"id":"milestone:leeds_site_expansion-extra_space_agreed_with_the_landlord","name":"Extra space agreed with the landlord","dueOn":"2026-03-03","doneOn":"2026-03-03","status":"done"},{"id":"milestone:leeds_site_expansion-fit_out_complete","name":"Fit-out complete","dueOn":"2026-05-17","doneOn":null,"status":"late"},{"id":"milestone:leeds_site_expansion-extra_capacity_in_use","name":"Extra capacity in use","dueOn":"2026-11-05","doneOn":null,"status":"not_started"}],
+"deliverables":[{"id":"deliverable:leeds_site_expansion-site_layout_plan","name":"Site layout plan","owner":{"id":"person:operations","name":"Elena Vasquez"},"dueOn":"2026-03-03","status":"done"},{"id":"deliverable:leeds_site_expansion-recruitment_plan_for_the_site","name":"Recruitment plan for the site","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2026-05-11","status":"late"},{"id":"deliverable:leeds_site_expansion-health_and_safety_sign_off","name":"Health and safety sign-off","owner":{"id":"person:operations","name":"Elena Vasquez"},"dueOn":"2026-11-03","status":"not_started"}],
+"risks":[{"id":"risk:leeds_site_expansion-the_fit_out_may_run_late","summary":"The fit-out may run late.","likelihood":"high","impact":"high","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Agree a fixed programme with the fit-out contractor and check it every week."},{"id":"risk:leeds_site_expansion-hiring_enough_local_staff_may_take","summary":"Hiring enough local staff may take longer than planned.","likelihood":"high","impact":"low","owner":{"id":"person:founder","name":"Thomas Wu"},"mitigation":"Start recruiting before the fit-out ends and move some staff across from other sites."}],
+"decisions":[{"id":"decision:leeds_site_expansion-which_teams_move_into_the_new","question":"Which teams move into the new space first.","decider":{"id":"person:operations","name":"Elena Vasquez"},"neededBy":"2026-10-25"}],
+"source":{"file":"Project portfolio status report.docx","location":"Leeds site expansion"}
+},
+{
+"id":"project:new_product_line_launch",
+"name":"New product line launch",
+"purpose":"Bring a new product line to existing customers first, then to new ones.",
+"status":"active",
+"health":"on_track",
+"sponsor":{"id":"person:founder","name":"Thomas Wu"},
+"owner":{"id":"person:sales","name":"James Porter"},
+"customer":null,
+"contract":null,
+"startOn":"2026-05-01",
+"dueOn":"2027-04-09",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":20,
+"milestones":[{"id":"milestone:new_product_line_launch-launch_plan_approved","name":"Launch plan approved","dueOn":"2026-05-01","doneOn":"2026-05-01","status":"done"},{"id":"milestone:new_product_line_launch-pilot_with_first_customers","name":"Pilot with first customers","dueOn":"2026-11-07","doneOn":null,"status":"in_progress"},{"id":"milestone:new_product_line_launch-launch","name":"Launch","dueOn":"2027-04-09","doneOn":null,"status":"not_started"}],
+"deliverables":[{"id":"deliverable:new_product_line_launch-pricing_and_positioning","name":"Pricing and positioning","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-05-01","status":"done"},{"id":"deliverable:new_product_line_launch-pilot_feedback_report","name":"Pilot feedback report","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-11-01","status":"not_started"},{"id":"deliverable:new_product_line_launch-launch_materials","name":"Launch materials","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2027-04-09","status":"not_started"}],
+"risks":[{"id":"risk:new_product_line_launch-the_launch_date_may_slip_if","summary":"The launch date may slip if testing finds problems late.","likelihood":"low","impact":"low","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Test with the pilot customers early and fix problems before the launch."},{"id":"risk:new_product_line_launch-customers_may_take_up_the_new","summary":"Customers may take up the new offer more slowly than planned.","likelihood":"low","impact":"medium","owner":{"id":"person:sales","name":"James Porter"},"mitigation":"Start with a pilot group of existing customers and adjust the offer to what they say."}],
+"decisions":[{"id":"decision:new_product_line_launch-whether_to_launch_in_every_region","question":"Whether to launch in every region at once or one region at a time.","decider":{"id":"person:founder","name":"Thomas Wu"},"neededBy":"2026-12-06"}],
+"source":{"file":"Project portfolio status report.docx","location":"New product line launch"}
+},
+{
+"id":"project:customer_portal",
+"name":"Customer portal",
+"purpose":"Give customers one place to see their orders, invoices and requests.",
+"status":"active",
+"health":"on_track",
+"sponsor":{"id":"person:operations","name":"Elena Vasquez"},
+"owner":{"id":"person:sales","name":"James Porter"},
+"customer":null,
+"contract":null,
+"startOn":"2026-03-28",
+"dueOn":"2026-12-16",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":35,
+"milestones":[{"id":"milestone:customer_portal-design_approved","name":"Design approved","dueOn":"2026-03-28","doneOn":"2026-03-28","status":"done"},{"id":"milestone:customer_portal-pilot_with_first_customers","name":"Pilot with first customers","dueOn":"2026-08-24","doneOn":null,"status":"in_progress"},{"id":"milestone:customer_portal-portal_open_to_every_customer","name":"Portal open to every customer","dueOn":"2026-12-16","doneOn":null,"status":"not_started"}],
+"deliverables":[{"id":"deliverable:customer_portal-portal_design","name":"Portal design","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-03-28","status":"done"},{"id":"deliverable:customer_portal-pilot_feedback_report","name":"Pilot feedback report","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-08-22","status":"in_progress"},{"id":"deliverable:customer_portal-customer_guide","name":"Customer guide","owner":{"id":"person:sales","name":"James Porter"},"dueOn":"2026-12-11","status":"not_started"}],
+"risks":[{"id":"risk:customer_portal-the_people_the_project_needs_are","summary":"The people the project needs are also needed for day-to-day work.","likelihood":"high","impact":"low","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Agree with each team lead the days their people give the project."},{"id":"risk:customer_portal-the_change_may_slow_the_work","summary":"The change may slow the work down while it is made.","likelihood":"high","impact":"low","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Make the change one team at a time and keep the old way available until it works."}],
+"decisions":[{"id":"decision:customer_portal-whether_to_stop_taking_requests_by","question":"Whether to stop taking requests by email once every customer can use the portal.","decider":{"id":"person:operations","name":"Elena Vasquez"},"neededBy":"2026-08-17"}],
+"source":{"file":"Project portfolio status report.docx","location":"Customer portal"}
+},
+{
+"id":"project:information_security_certification",
+"name":"Information security certification",
+"purpose":"Gain the information security certification customers ask for in tenders.",
+"status":"active",
+"health":"at_risk",
+"sponsor":{"id":"person:finance","name":"Margaret Chen"},
+"owner":{"id":"person:operations","name":"Elena Vasquez"},
+"customer":null,
+"contract":null,
+"startOn":"2025-10-24",
+"dueOn":"2026-10-10",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":65,
+"milestones":[{"id":"milestone:information_security_certification-gap_assessment_complete","name":"Gap assessment complete","dueOn":"2025-10-24","doneOn":"2025-10-24","status":"done"},{"id":"milestone:information_security_certification-controls_in_place","name":"Controls in place","dueOn":"2026-04-02","doneOn":"2026-04-02","status":"done"},{"id":"milestone:information_security_certification-certification_audit_passed","name":"Certification audit passed","dueOn":"2026-10-10","doneOn":null,"status":"in_progress"}],
+"deliverables":[{"id":"deliverable:information_security_certification-gap_assessment_report","name":"Gap assessment report","owner":{"id":"person:operations","name":"Elena Vasquez"},"dueOn":"2025-10-24","status":"done"},{"id":"deliverable:information_security_certification-security_policies","name":"Security policies","owner":{"id":"person:operations","name":"Elena Vasquez"},"dueOn":"2026-04-01","status":"done"},{"id":"deliverable:information_security_certification-staff_security_training","name":"Staff security training","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2026-10-09","status":"not_started"}],
+"risks":[{"id":"risk:information_security_certification-the_people_the_project_needs_are","summary":"The people the project needs are also needed for day-to-day work.","likelihood":"high","impact":"high","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Agree with each team lead the days their people give the project."},{"id":"risk:information_security_certification-the_change_may_slow_the_work","summary":"The change may slow the work down while it is made.","likelihood":"low","impact":"medium","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Make the change one team at a time and keep the old way available until it works."}],
+"decisions":[{"id":"decision:information_security_certification-which_certification_body_to_appoint","question":"Which certification body to appoint.","decider":{"id":"person:finance","name":"Margaret Chen"},"neededBy":"2026-09-21"}],
+"source":{"file":"Project portfolio status report.docx","location":"Information security certification"}
+},
+{
+"id":"project:team_leader_development_programme",
+"name":"Team leader development programme",
+"purpose":"Train the team leaders in managing people, giving feedback and planning work.",
+"status":"planned",
+"health":null,
+"sponsor":{"id":"person:finance","name":"Margaret Chen"},
+"owner":{"id":"person:founder","name":"Thomas Wu"},
+"customer":null,
+"contract":null,
+"startOn":"2026-08-09",
+"dueOn":"2027-03-09",
+"completedOn":null,
+"budget":null,
+"spent":null,
+"percentComplete":0,
+"milestones":[{"id":"milestone:team_leader_development_programme-programme_designed","name":"Programme designed","dueOn":"2026-08-09","doneOn":null,"status":"not_started"},{"id":"milestone:team_leader_development_programme-first_group_trained","name":"First group trained","dueOn":"2026-12-18","doneOn":null,"status":"not_started"},{"id":"milestone:team_leader_development_programme-every_team_leader_trained","name":"Every team leader trained","dueOn":"2027-03-09","doneOn":null,"status":"not_started"}],
+"deliverables":[{"id":"deliverable:team_leader_development_programme-programme_outline","name":"Programme outline","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2026-08-09","status":"not_started"},{"id":"deliverable:team_leader_development_programme-training_materials","name":"Training materials","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2026-12-17","status":"not_started"},{"id":"deliverable:team_leader_development_programme-feedback_report","name":"Feedback report","owner":{"id":"person:founder","name":"Thomas Wu"},"dueOn":"2027-03-04","status":"not_started"}],
+"risks":[{"id":"risk:team_leader_development_programme-the_people_the_project_needs_are","summary":"The people the project needs are also needed for day-to-day work.","likelihood":"low","impact":"low","owner":{"id":"person:operations","name":"Elena Vasquez"},"mitigation":"Agree with each team lead the days their people give the project."}],
+"decisions":[{"id":"decision:team_leader_development_programme-whether_to_open_the_programme_to","question":"Whether to open the programme to new team leaders too.","decider":{"id":"person:founder","name":"Thomas Wu"},"neededBy":"2026-08-07"}],
+"source":{"file":"Project portfolio status report.docx","location":"Team leader development programme"}
+}
+]
+}
+}
+</script>
+<script>
+(() => {
+'use strict';
+const DATASET = 1;
+const MINUS = '−';
+const NONE = '–';
+let CURRENCY = 'GBP';
+let SCALE = 1;
+const byId = (id) => document.getElementById(id);
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const TOO_LARGE = 'too large to compute';
+const unheld = (v) => typeof v === 'number' && !Number.isFinite(v);
+const arr = (v) => (Array.isArray(v) ? v : []);
+const lookup = (entries = {}) => Object.assign(Object.create(null), entries);
+function el(tag, props, ...kids) {
+const n = document.createElement(tag);
+for (const k in props) {
+const v = props[k];
+if (v == null || v === false) continue;
+if (k === 'text') n.textContent = v;
+else if (k === 'class') n.className = v;
+else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+else n.setAttribute(k, v === true ? '' : v);
+}
+n.append(...kids.flat().filter((k) => k != null && k !== false));
+return n;
+}
+const anchorToken = (s) => String(s).replace(/[^A-Za-z0-9-]/g, (c) => '_' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+function svgEl(tag, attrs, ...kids) {
+const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+for (const k in attrs) if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+n.append(...kids);
+return n;
+}
+function show(id, text) {
+const n = byId(id);
+n.textContent = text;
+n.hidden = !text;
+}
+const formats = new Map();
+function nf(options) {
+const key = JSON.stringify(options);
+if (!formats.has(key)) formats.set(key, new Intl.NumberFormat('en', options));
+return formats.get(key);
+}
+function places(v) {
+const [digits, exp = 0] = String(Math.abs(v)).split('e');
+return Math.max(0, (digits.split('.')[1] || '').length - Number(exp));
+}
+function scaled(v, d) {
+const [digits, exp = 0] = String(Math.abs(v)).split('e');
+const [int, frac = ''] = digits.split('.');
+const n = BigInt(int + frac) * 10n ** BigInt(d + Number(exp) - frac.length);
+return v < 0 ? -n : n;
+}
+function unscaled(n, d) {
+const s = (n < 0n ? -n : n).toString().padStart(d + 1, '0');
+const v = Number(s.slice(0, s.length - d) + '.' + s.slice(s.length - d) + '0');
+return n < 0n ? -v : v;
+}
+const finite = (terms) => terms.every(Number.isFinite);
+function add(...terms) {
+if (!finite(terms)) return terms.reduce((a, b) => a + b, 0);
+const d = Math.max(0, ...terms.map(places));
+return unscaled(terms.reduce((s, v) => s + scaled(v, d), 0n), d);
+}
+const times = (a, b) => (finite([a, b]) ? unscaled(scaled(a, places(a)) * scaled(b, places(b)), places(a) + places(b)) : a * b);
+function quotient(a, b, digits, pow = 0) {
+if (typeof a !== 'number' || typeof b !== 'number' || b === 0) return null;
+if (unheld(a) || unheld(b)) return NaN;
+const d = Math.max(places(a), places(b));
+let n = scaled(a, d) * 10n ** BigInt(digits + pow);
+let m = scaled(b, d);
+if (m < 0n) [n, m] = [-n, -m];
+const q = ((n < 0n ? -n : n) * 2n + m) / (2n * m);
+return unscaled(n < 0n ? -q : q, digits);
+}
+function rounded(v, digits = 1) {
+if (v === null || places(v) <= digits) return v === null ? null : v + 0;
+return quotient(v, 1, digits);
+}
+const signed = (v, text) => (unheld(v) ? TOO_LARGE : (v > 0 ? '+' : v < 0 ? MINUS : '') + text);
+const MAX_DIGITS = 6;
+const BIG = 1e21;
+const below = (v, text) => (v < 0 ? 'more than ' + MINUS : 'less than ') + text;
+function decimal(v, digits = 1) {
+if (unheld(v)) return TOO_LARGE;
+if (num(v) === null) return NONE;
+const d = Math.min(Math.max(0, Math.round(digits)), MAX_DIGITS);
+const r = rounded(v, d);
+const sign = r < 0 ? MINUS : '';
+if (Math.abs(r) >= BIG) return sign + nf({ notation: 'scientific', maximumSignificantDigits: 6 }).format(Math.abs(r));
+const text = sign + nf({ minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(r));
+if (d === digits || r === v) return text;
+return r === 0 ? below(v, nf({ minimumFractionDigits: d }).format(10 ** -d)) : 'about ' + text;
+}
+function money(v) {
+if (unheld(v)) return TOO_LARGE;
+if (num(v) === null) return NONE;
+const a = Math.abs(times(v, SCALE));
+const as = (x, options) => {
+try {
+return nf({ style: 'currency', currency: CURRENCY, ...options }).format(x);
+} catch {
+return CURRENCY + ' ' + nf(options).format(x);
+}
+};
+const sci = { notation: 'scientific', maximumSignificantDigits: 3 };
+if (a > 0 && a < 0.01) return below(v, as(0.01, {}));
+if (!Number.isFinite(a)) return (v < 0 ? 'less than ' + MINUS : 'more than ') + as(Number.MAX_VALUE, sci);
+return (v < 0 ? MINUS : '') + as(a, a >= 1e15 ? sci : { notation: 'compact', maximumSignificantDigits: 3 });
+}
+const shown = (v, format) => (unheld(v) ? TOO_LARGE : num(v) === null ? NONE : format(v));
+const percent = (v, digits = 1) => shown(v, (x) => decimal(x, digits) + '%');
+const least = (v, digits = 1, moved = v !== 0) =>
+moved && rounded(v, digits) === 0 ? 'less than ' + decimal(10 ** -digits, digits) : decimal(v, digits);
+const share = (part, whole, digits = 1) => quotient(part, whole, digits, 2);
+function ratioSign(a, b, c, d) {
+if ([a, b, c, d].some(unheld)) return NaN;
+const p = Math.max(places(a), places(b), places(c), places(d));
+const [A, B, C, D] = [a, b, c, d].map((v) => scaled(v, p));
+const s = (A * D - C * B) * (B * D < 0n ? -1n : 1n);
+return s > 0n ? 1 : s < 0n ? -1 : 0;
+}
+const change = (now, then, digits = 1) =>
+typeof now !== 'number' || typeof then !== 'number' ? null : share(add(now, -then), Math.abs(then), digits);
+const exact = (v) => shown(v, (x) => decimal(x, places(x)));
+const pct = (v) => percent(v, places(v));
+const standing = (part, whole) => (part < 0 ? 'under' : part > whole ? 'over' : 'in');
+const filled = (part, whole) => ({ over: 100, under: 0 })[standing(part, whole)] ?? ((part / whole) * 100 || 0);
+function shareText(part, whole) {
+const v = share(part, whole);
+const s = standing(part, whole);
+const held = !unheld(v);
+if (s === 'over' && !(held && v > 100)) return 'more than 100%';
+if (s === 'under' && !(held && v < 0)) return 'less than 0%';
+if (s === 'in' && part > 0 && v === 0) return 'less than 0.1%';
+if (s === 'in' && part < whole && v === 100) return 'more than 99.9%';
+return pct(v);
+}
+const count = (v) => shown(v, (x) => decimal(x, Number.isInteger(x) ? 0 : 1));
+const plural = (v, one, many) => count(v) + ' ' + (v === 1 ? one : many);
+const months = (v) => shown(v, (x) => plural(x, 'month', 'months'));
+const days = (v) => shown(v, (x) => plural(x, 'day', 'days'));
+const moneyUnit = () => CURRENCY + ({ 1000: ' thousands', 1000000: ' millions' }[SCALE] || '');
+let MONEY_DIGITS = 1;
+function moneyDigitsFrom(values) {
+MONEY_DIGITS = values.every((v) => num(v) === null || Number.isInteger(v)) ? 0 : SCALE === 1 ? 2 : 1;
+}
+const figureDigits = (v, unit) =>
+unit === 'money' ? MONEY_DIGITS : unit === 'ratio' ? 2 : ['count', 'days', 'months'].includes(unit) && Number.isInteger(v) ? 0 : 1;
+const figure = (v, unit) => shown(v, (x) => (unit === 'percent' ? percent(x) : decimal(x, figureDigits(x, unit))));
+function utcDay(y, m, d = 1) {
+const t = new Date(0);
+t.setUTCFullYear(y, m, d);
+return t.getTime();
+}
+const dayTime = (s) => utcDay(+s.slice(0, 4), +s.slice(5, 7) - 1, s.length > 7 ? +s.slice(8, 10) : 1);
+const yearText = (y) => (y < 0 ? '-' : '') + String(Math.abs(y)).padStart(4, '0');
+function dayText(t) {
+const d = new Date(t);
+const y = d.getUTCFullYear();
+if (!(y >= 0 && y <= 9999)) return null;
+const two = (n) => String(n).padStart(2, '0');
+return yearText(y) + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate());
+}
+const monthName = (m, style = 'long') =>
+m === null ? NONE : new Date(dayTime(m)).toLocaleDateString('en', { month: style, timeZone: 'UTC' }) + ' ' + (style === 'long' ? m.slice(0, 4) : m.slice(2, 4));
+function addMonths(m, n) {
+const day = dayText(utcDay(+m.slice(0, 4), +m.slice(5, 7) - 1 + n));
+return day && day.slice(0, 7);
+}
+const monthEnd = (m) => dayText(utcDay(+m.slice(0, 4), +m.slice(5, 7), 0));
+const isMonth = (m) => typeof m === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
+const isDay = (d) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && dayText(dayTime(d)) === d;
+const dayName = (d) => +d.slice(8) + ' ' + monthName(d.slice(0, 7));
+function sourceChip(src, lead = 'Source') {
+const file = isObj(src) ? str(src.file) : '';
+const at = isObj(src) ? str(src.location) : '';
+if (!file && !at) return null;
+if (!file) return el('span', { class: 'src' }, lead + ': ', at);
+const chars = Array.from(file);
+const head = (at ? chars.slice(0, -1) : chars).join('');
+const name = el('b', null, head.split(/(?<=[_.-])/).flatMap((part, i) => (i ? [el('wbr'), part] : [part])));
+if (!at) return el('span', { class: 'src' }, lead + ': ', name);
+return el('span', { class: 'src' }, lead + ': ', name, el('span', { class: 'glue' }, el('b', { text: chars[chars.length - 1] }), ','), ' ' + at);
+}
+const empty = (text) => el('p', { class: 'empty', text });
+function segmented(label, options, value, onChange) {
+const buttons = options.map(([, text]) => el('button', { type: 'button', role: 'radio', text }));
+let at = Math.max(0, options.findIndex(([v]) => v === value));
+const set = (i, focus) => {
+at = i;
+buttons.forEach((b, k) => {
+b.setAttribute('aria-checked', k === i);
+b.tabIndex = k === i ? 0 : -1;
+if (k === i && focus) b.focus();
+});
+};
+buttons.forEach((b, i) => {
+b.addEventListener('click', () => {
+if (i === at) return;
+set(i);
+onChange(options[i][0]);
+});
+b.addEventListener('keydown', (e) => {
+const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+if (!step) return;
+e.preventDefault();
+set((i + step + buttons.length) % buttons.length, true);
+onChange(options[at][0]);
+});
+});
+set(at);
+const group = el('div', { class: 'seg', role: 'radiogroup', 'aria-label': label }, buttons);
+group.choose = (v) => {
+const i = options.findIndex(([x]) => x === v);
+if (i >= 0) buttons[i].click();
+};
+return group;
+}
+function start(blankNotice) {
+const fail = (why) => {
+byId('main').replaceChildren(
+el('p', { class: 'error', role: 'alert', text: "This page's data could not be read: " + why + " Ask Claude to put the data back in the shape this page reads." }),
+);
+return null;
+};
+let data;
+try {
+data = JSON.parse(byId('proxa-sample-data').textContent);
+} catch (e) {
+return fail('it is not valid JSON (' + e.message + ').');
+}
+if (!isObj(data)) return fail('it is not a JSON object.');
+const title = str(data.title) || document.title;
+show('title', title);
+if (data.dataset !== DATASET) {
+return fail('it says company dataset version ' + JSON.stringify(data.dataset ?? null) + ', and this page reads version ' + DATASET + '.');
+}
+const company = isObj(data.company) ? data.company : null;
+const name = company ? str(company.name) : '';
+document.title = name ? title + ': ' + name : title;
+if (company) {
+CURRENCY = str(company.currency).toUpperCase() || CURRENCY;
+SCALE = num(company.moneyScale) || 1;
+}
+show('label', !company ? 'Blank' : company.sample === false ? '' : 'Sample data');
+show('company', name);
+show('desc', company ? str(company.description) : '');
+const p = company && isObj(company.periods) ? company.periods : {};
+show('period', isMonth(p.first) && isMonth(p.last) ? 'Books from ' + monthName(p.first) + ' to ' + monthName(p.last) : '');
+if (!company) show('notice', blankNotice);
+return { data, company, collections: isObj(data.collections) ? data.collections : {} };
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const NAMES = new Map();
+const nameOf = (ref, none = '') => (isObj(ref) ? NAMES.get(ref.id) || str(ref.name) : '') || none;
+const refId = (ref) => (isObj(ref) && ref.id != null ? ref.id : null);
+const same = (ref, rec) => refId(ref) !== null && refId(ref) === rec.id;
+const list = (v) => arr(v).filter(isObj);
+const fte = (v) => shown(v, (x) => exact(x) + ' FTE');
+const pc = (v) => (num(v) === null ? NONE : pct(v));
+const day = (d) => (isDay(d) ? dayName(d) : NONE);
+const word = (s) => cap(str(s).replace(/_/g, ' ')) || NONE;
+const words = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const stops = (s) => str(s).replace(/(?<!\.)\.\.(?!\.)/g, '.');
+function sum(values) {
+const v = values.map(num).filter((x) => x !== null);
+return v.length ? add(...v) : null;
+}
+const srcText = (r) => (r.you === true ? 'You' : [isObj(r.source) ? [str(r.source.file), str(r.source.location)].filter(Boolean).join(', ') : '', r.you ? 'you set ' + r.you : ''].filter(Boolean).join('; '));
+const ICONS = lookup({
+summary: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+map: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
+hubs: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+about: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 11v6M12 7.5v.5',
+list: 'M4 6h16M4 12h16M4 18h16',
+grid: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
+Group: 'M3 6h6l2 2h10v11H3z',
+Functional: 'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3',
+Operational: 'M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11M12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4',
+Project: 'M5 21V4M5 4h11l-2 4l2 4H5',
+});
+const icon = (name) => svgEl('svg', { class: 'ic', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svgEl('path', { d: ICONS[name] || ICONS.list }));
+let F = null;
+let D = null;
+let E = null;
+let E0 = null;
+let TOP = null;
+let HOME = null;
+let UNITS = [];
+let TEAMS = [];
+let SETS = [];
+let HUBS = [];
+let LOOSE = null;
+const S = { page: 'summary', mp: 'org', ov: 'chart', hp: 'general', hv: 'cards', sel: null, back: '', edit: false, adding: false, doc: '', docEdit: false, closed: new Set(), onto: new Set(), shut: new Set(['sources', 'artifacts', 'readme', 'd-Sources', 'd-Artifacts', 'd-Notes']) };
+const marks = new Map();
+function mark(id, node) {
+node.setAttribute('id', id);
+marks.set(id, node);
+return node;
+}
+const mapEl = byId('map');
+const view = el('div');
+const drawerEl = el('div');
+function focusOn(...ids) {
+for (const id of ids) for (let n = marks.get(id); n; n = n.parentElement) if (n === mapEl) return marks.get(id).focus();
+}
+const FORMS = /\b(limited|ltd|plc|llc|llp|lp|inc|incorporated|corp|corporation|company|co|gmbh|ag|sa|sarl|bv|nv|oy|ab|as|spa|srl|pty)\b/g;
+const plain = (s) => s.toLowerCase().replace(/\./g, '').replace(/[^a-z0-9]+/g, ' ').replace(FORMS, ' ').replace(/ +/g, ' ').trim();
+const KINDS = ['Unit', 'Company', 'Division', 'Department', 'Team'];
+const SET = lookup({ name: 'the name', type: 'the type', ledBy: 'who leads it', partOf: 'where it sits', notes: 'the notes' });
+function structure() {
+const ed = new Map(E.units.map((e) => [e.id, e]));
+NAMES.clear();
+const make = (file, key, kind, src) => {
+const id = file.id == null ? key : String(file.id);
+const e = ed.get(id) || {};
+const mine = Object.keys(SET).filter((f) => f in e);
+const rec = src === 'you' || mine.length ? { ...file, name: 'name' in e ? e.name : file.name, lead: 'ledBy' in e ? { name: e.ledBy } : file.lead, you: src === 'you' || words(mine.map((f) => SET[f])) } : file;
+if (src !== 'you' && str(e.name)) NAMES.set(file.id, str(e.name));
+return { t: 'unit', id, key, src, kind: str(e.type) || kind, base: { name: str(file.name), type: kind, ledBy: nameOf(file.lead), notes: '' }, e, file, rec, kids: [], up: null, home: null };
+};
+const companies = F.entities.map((r, i) => make(r, 'c' + i, 'Company', 'entity'));
+const all = [...companies, ...F.teams.map((r, i) => make(r, 't' + i, 'Team', 'team')), ...E.units.filter((e) => /^unit:\d+$/.test(e.id)).map((e) => make({ id: e.id }, 'u' + e.id.slice(5), 'Unit', 'you'))].filter((n) => !n.e.removed);
+const index = new Map();
+for (const n of all) if (!index.has(n.id)) index.set(n.id, n);
+const link = (n, id) => {
+const up = id == null ? null : index.get(String(id));
+for (let p = up; p; p = p.up) if (p === n) return;
+if (up) {
+n.up = up;
+up.kids.push(n);
+}
+};
+for (const n of all) if (n.src === 'entity') link(n, refId(n.file.parent));
+const heads = all.filter((n) => n.src === 'entity' && !n.up);
+const trade = plain(str(D.company && D.company.name));
+HOME = (trade && all.find((n) => n.src === 'entity' && plain(n.base.name) === trade)) || (heads.length === 1 ? heads[0] : null);
+for (const n of all) {
+n.home = n.src === 'entity' ? (n.up ? n.up.id : null) : n.src === 'team' && HOME ? HOME.id : null;
+n.up = null;
+n.kids = [];
+}
+for (const n of all) link(n, 'partOf' in n.e ? n.e.partOf : n.home);
+const roots = all.filter((n) => !n.up);
+TOP = roots.length === 1 && roots[0].kind !== 'Team' ? roots[0] : roots.length ? { t: 'unit', id: 'top', key: 'top', src: 'top', kind: 'Organization', e: ed.get('top') || {}, rec: {}, name: str(D.company && D.company.name) || 'Your organization', kids: roots, up: null } : null;
+UNITS = [];
+const walk = (n) => {
+const order = arr(n.e.order);
+const at = (k) => order.indexOf(k.id) + 1 || order.length + 1;
+n.kids.sort((a, b) => at(a) - at(b));
+UNITS.push(n);
+for (const k of n.kids) {
+k.up = n;
+walk(k);
+}
+};
+if (TOP) walk(TOP);
+TEAMS = UNITS.filter((u) => u.kind !== 'Company' && u.id !== 'top');
+D.entities = UNITS.filter((u) => u.kind === 'Company').map((u) => u.rec);
+D.teams = TEAMS.map((u) => u.rec);
+}
+const uName = (n) => n.name || str(n.rec.name) || n.kind + ' with no name';
+const uPeople = (n) => D.people.filter((p) => same(p.team, n.rec));
+const depthOf = (n) => (n.up ? 1 + depthOf(n.up) : 0);
+const lvl = (n) => depthOf(n) + (TOP.id === 'top' ? 0 : 1);
+const height = (n) => n.kids.reduce((a, k) => Math.max(a, 1 + height(k)), 0);
+const holder = (n) => (n.up && n.src === 'entity' && same(n.file.parent, n.up.rec) ? n.up : null);
+const pidOf = (p) => (p && p.id !== 'top' ? p.id : null);
+const entry = (id) => E.units.find((e) => e.id === id) || E.units[E.units.push({ id }) - 1];
+function setField(n, f, v) {
+const e = entry(n.id);
+if (v === n.base[f]) delete e[f];
+else e[f] = v;
+return f in e;
+}
+function place(n, pid) {
+const e = entry(n.id);
+if (n.src !== 'you' && pid === n.home) delete e.partOf;
+else e.partOf = pid;
+return 'partOf' in e;
+}
+function addUnit(pid, name) {
+const no = 1 + Math.max(0, ...E.units.map((e) => +(/^unit:(\d+)$/.exec(e.id) || [])[1] || 0));
+E.units.push({ id: 'unit:' + no, partOf: pid, ...(name ? { name } : {}) });
+return 'u' + no;
+}
+function dropUnit(n) {
+E.units = E.units.filter((e) => e.id !== n.id);
+if (n.src !== 'you') E.units.push({ id: n.id, removed: true });
+}
+function raise(n) {
+const g = n.up.up;
+const ids = (g ? g.kids : [n.up]).map((k) => k.id);
+ids.splice(ids.indexOf(n.up.id) + 1, 0, n.id);
+place(n, pidOf(g));
+entry(g ? g.id : 'top').order = ids;
+}
+const editKey = (x) => x.id || x.type + ' ' + x.name;
+function pending() {
+let n = 0;
+for (const k in E) {
+const was = new Map(E0[k].map((x) => [editKey(x), JSON.stringify(x)]));
+for (const x of E[k]) {
+if (was.get(editKey(x)) !== JSON.stringify(x)) n++;
+was.delete(editKey(x));
+}
+n += was.size;
+}
+return n;
+}
+const PASTE = 'Write these edits into my Organizational Map. They are the whole "edits" value of the data block of the page (the script element with the id proxa-sample-data): put them in place of the one there, change nothing else, and publish the page again.';
+const paste = () => PASTE + '\n\n' + JSON.stringify(Object.fromEntries(Object.entries(E).filter(([, v]) => v.length)));
+const NAME = ['Name', (r) => str(r.name) || NONE];
+const COLS = lookup({
+people: [NAME, ['Title', (r) => str(r.title) || NONE], ['Team', (r) => nameOf(r.team, NONE)], ['Reports to', (r) => nameOf(r.manager, NONE)]],
+teams: [NAME, ['Led by', (r) => nameOf(r.lead, NONE)], ['FTE', (r) => exact(num(r.fte)), 'num']],
+sites: [NAME, ['FTE', (r) => exact(num(r.fte)), 'num']],
+workforce: [['As of', (r) => (isMonth(r.asOf) ? monthName(r.asOf) : NONE)], ['Total FTE', (r) => exact(num(r.totalFte)), 'num'], ['Open roles', (r) => count(num(r.openRoles)), 'num'], ['Planned hires', (r) => count(num(r.plannedHires)), 'num'], ['Annual payroll', (r) => money(num(r.annualPayroll)), 'num']],
+companies: [NAME, ['Legal form', (r) => cap(str(r.legalForm)) || NONE], ['Registered in', (r) => cap(str(r.jurisdiction)) || NONE], ['Held by', (r) => nameOf(r.parent, NONE)], ['Share held', (r) => pc(r.heldByParentPercent), 'num']],
+holders: [NAME, ['Holds shares of', (r) => nameOf(r.of, NONE)], ['Share', (r) => pc(r.heldPercent), 'num']],
+projects: [NAME, ['Status', (r) => word(r.status)], ['Health', (r) => word(r.health)], ['Owner', (r) => nameOf(r.owner, NONE)], ['Due', (r) => day(r.dueOn)], ['Budget', (r) => money(num(r.budget)), 'num'], ['Spent', (r) => money(num(r.spent)), 'num']],
+milestones: [NAME, ['Due', (r) => day(r.dueOn)], ['Done', (r) => day(r.doneOn)], ['Status', (r) => word(r.status)]],
+deliverables: [NAME, ['Owner', (r) => nameOf(r.owner, NONE)], ['Due', (r) => day(r.dueOn)], ['Status', (r) => word(r.status)]],
+risks: [['Risk', (r) => str(r.summary) || NONE, 'wrap'], ['Likelihood', (r) => word(r.likelihood)], ['Impact', (r) => word(r.impact)], ['Owner', (r) => nameOf(r.owner, NONE)], ['Mitigation', (r) => str(r.mitigation) || NONE, 'wrap']],
+decisions: [['Question', (r) => str(r.question) || NONE, 'wrap'], ['Decider', (r) => nameOf(r.decider, NONE)], ['Needed by', (r) => day(r.neededBy)]],
+});
+const attrOf = (r, label) => list(r.attributes).find((a) => str(a.label) === label);
+const attrText = (a) => (!a ? NONE : a.unit === 'money' && num(a.value) !== null ? money(a.value) : num(a.value) !== null ? exact(a.value) : str(a.value) || NONE);
+function attrCols(rows) {
+const labels = [];
+for (const r of rows) for (const a of list(r.attributes)) if (str(a.label) && !labels.includes(str(a.label))) labels.push(str(a.label));
+return [NAME, ...labels.map((l) => [l, (r) => attrText(attrOf(r, l)), rows.some((r) => (attrOf(r, l) || {}).unit === 'money') ? 'num' : null])];
+}
+const leadCo = () => HOME || (TOP && TOP.kind === 'Company' ? TOP : null);
+const set = (name, cols, rows) => ({ t: 'set', name, rows, hub: 'General Hub', cols: cols === 'attrs' ? attrCols(rows) : COLS[cols] });
+const HUB_TYPES = ['Group', 'Functional', 'Operational', 'Project'];
+function hubs() {
+const hub = (type, name, desc, kv, sets, kids = [], rec, unit) => {
+sets = sets.filter((s) => s.rows.length);
+for (const s of sets) s.hub = name;
+return { t: 'hub', type, name, desc: stops(desc), kv: kv.filter(([, v]) => v && v !== NONE), sets, kids, rec, unit };
+};
+const teamHubs = TEAMS.map((n) => {
+const r = n.rec;
+return hub('Functional', uName(n), (nameOf(r.lead) ? 'Led by ' + nameOf(r.lead) + '.' : 'Lead not stated.') + ' The data one ' + n.kind.toLowerCase() + ' keeps.', [['Led by', nameOf(r.lead)], ['FTE', exact(num(r.fte))], ['Source', srcText(r)]], [set('People', 'people', uPeople(n))], [], r, n);
+});
+HUBS = [];
+if (teamHubs.length) HUBS.push(hub('Group', (leadCo() ? uName(leadCo()) : str(D.company && D.company.name) || 'Our') + ' teams', 'One Hub for each team, so every team keeps its own data.', [], [set('Teams', 'teams', D.teams)], teamHubs));
+for (const n of UNITS.filter((u) => u.kind === 'Company' && u !== TOP && u !== HOME)) {
+const r = n.rec;
+const held = holder(n) ? [pc(r.heldByParentPercent), 'held by', uName(n.up)].filter((x) => x !== NONE).join(' ') : '';
+HUBS.push(
+hub(
+'Functional',
+uName(n),
+([cap(str(r.legalForm)), str(r.jurisdiction)].filter(Boolean).join(', ') || 'A company of the group') + '.',
+[['Registered in', cap(str(r.jurisdiction))], ['Ownership', cap(held)], ['Source', srcText(r)]],
+[set('Shareholders', 'holders', D.holders.filter((h) => same(h.of, r))), set('Subsidiaries', 'companies', n.kids.filter((k) => k.kind === 'Company').map((k) => k.rec))],
+[],
+r,
+n,
+),
+);
+}
+for (const r of D.sites) HUBS.push(hub('Operational', str(r.name) || 'Site with no name', 'A site the business runs' + (num(r.fte) === null ? '.' : ', with ' + fte(r.fte) + '.'), [['FTE', exact(num(r.fte))], ['Source', srcText(r)]], [], [], r));
+for (const r of D.projects) {
+HUBS.push(
+hub(
+'Project',
+str(r.name) || 'Project with no name',
+str(r.purpose) || 'A project with a start and an end.',
+[['Status', word(r.status)], ['Health', word(r.health)], ['Owner', nameOf(r.owner)], ['Sponsor', nameOf(r.sponsor)], ['Customer', nameOf(r.customer)], ['Starts', day(r.startOn)], ['Due', day(r.dueOn)], ['Completed', day(r.completedOn)], ['Budget', money(num(r.budget))], ['Spent', money(num(r.spent))], ['Complete', pc(r.percentComplete)], ['Source', srcText(r)]],
+[set('Milestones', 'milestones', list(r.milestones)), set('Deliverables', 'deliverables', list(r.deliverables)), set('Risks', 'risks', list(r.risks)), set('Decisions', 'decisions', list(r.decisions))],
+[],
+r,
+),
+);
+}
+const gone = new Set(E.hubs.filter((h) => h.removed).map(editKey));
+const general = new Set(SETS.flatMap((s) => s.rows));
+const orphans = [];
+const keep = (hs) =>
+hs.flatMap((h) => {
+if (!gone.has(editKey(h))) return [Object.assign(h, { kids: keep(h.kids) })];
+orphans.push(...h.sets.filter((s) => s.rows.some((r) => !general.has(r))).map((s) => Object.assign(s, { name: s.name + ' of ' + h.name })));
+return keep(h.kids);
+});
+HUBS = [...keep(HUBS), ...E.hubs.filter((h) => !h.removed).map((h) => Object.assign(hub(h.type, h.name, 'A Hub you added on this page.', [['Source', 'You']], []), { you: true }))];
+const loose = hub('Unassigned', 'Not yet assigned to a Hub', 'Data products no Hub holds yet. Tell Claude which Hub each belongs to.', [], [...SETS.filter((s) => ['Companies', 'Shareholders', 'Customers', 'Suppliers', 'Workforce'].includes(s.name)), ...orphans]);
+for (const s of loose.sets) s.hub = 'General Hub';
+LOOSE = loose.sets.length ? loose : null;
+}
+const everyHub = () => HUBS.flatMap((h) => [h, ...h.kids]);
+function files(sets = SETS) {
+const by = new Map();
+for (const s of sets) for (const r of s.rows) if (isObj(r.source) && str(r.source.file)) by.set(str(r.source.file), (by.get(str(r.source.file)) || 0) + 1);
+return [...by];
+}
+const hubFiles = (h) => files([{ rows: h.rec ? [h.rec] : [] }, ...h.sets]);
+function derive() {
+E.units = E.units.filter((e) => Object.keys(e).length > 1);
+structure();
+SETS = [set('People', 'people', D.people), set('Teams', 'teams', D.teams), set('Sites', 'sites', D.sites), set('Workforce', 'workforce', D.workforce ? [D.workforce] : []), set('Companies', 'companies', D.entities), set('Shareholders', 'holders', D.holders), set('Customers', 'attrs', D.customers), set('Suppliers', 'attrs', D.suppliers), set('Projects', 'projects', D.projects)].filter((s) => s.rows.length);
+hubs();
+const item = S.sel && S.sel.item.t === 'unit' && UNITS.find((u) => u.id === S.sel.item.id);
+S.sel = item ? { item, ring: UNITS } : null;
+}
+function commit(...focus) {
+derive();
+render();
+drawer();
+bar();
+focusOn(...focus);
+}
+function settle() {
+derive();
+bar();
+if (!S.sel) return;
+render();
+title();
+}
+const note = (...kids) => el('p', { class: 'bp-note' }, kids);
+const nothing = () => el('p', { class: 'bp-muted', text: 'Nothing here yet.' });
+const kvList = (rows) => el('dl', { class: 'bp-kv' }, rows.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', null, [v].flat(2))]));
+const youTag = (on) => el('span', { class: 'bp-you', text: 'you', title: 'Set by you on this page', hidden: !on });
+function table(heads, rows, cls) {
+return el('div', { class: 'bp-tablewrap' + (cls ? ' ' + cls : '') }, el('table', { class: 'bp-table' }, el('thead', null, el('tr', null, heads.map(([text, c]) => el('th', { scope: 'col', class: c === 'num' ? 'num' : null, text })))), el('tbody', null, rows)));
+}
+function go(patch, ...focus) {
+Object.assign(S, patch);
+render();
+focusOn(...focus);
+}
+const btn = (id, text, onclick) => mark(id, el('button', { type: 'button', class: 'bp-btn', text, onclick }));
+const ibtn = (id, text, label, onclick) => mark(id, el('button', { type: 'button', class: 'bp-ibtn', 'aria-label': label, title: label, text, onclick }));
+function sure(id, text, label, act) {
+const b = mark(id, el('button', { type: 'button', class: text === '×' ? 'bp-ibtn' : 'bp-btn', 'aria-label': label, title: label, text }));
+b.addEventListener('click', () => {
+if (b.textContent === 'Delete?') return act();
+b.textContent = 'Delete?';
+b.classList.add('is-ask');
+b.setAttribute('aria-label', label + ': press again to delete');
+});
+return b;
+}
+const CLIP = typeof navigator === 'object' && navigator && navigator.clipboard;
+function copier(label, text, pre) {
+const b = el('button', { type: 'button', class: 'bp-btn', text: label });
+const fail = () => {
+pre.textContent = text();
+pre.hidden = false;
+b.textContent = 'Select the text to copy it';
+};
+b.addEventListener('click', () => (CLIP ? CLIP.writeText(text()).then(() => (b.textContent = 'Copied'), fail) : fail()));
+return b;
+}
+const toggle = (label, key, options) =>
+el('div', { class: 'bp-toggle', role: 'group', 'aria-label': label }, options.map(([v, text, ic]) => mark('tg-' + v, el('button', { type: 'button', class: 'bp-tg', 'aria-pressed': String(S[key] === v), 'aria-label': text, title: text, onclick: () => go({ [key]: v }, 'tg-' + v) }, icon(ic)))));
+const tabs = (label, key, options) =>
+el('div', { class: 'bp-subnav', role: 'tablist', 'aria-label': label }, options.map(([v, text]) => mark('tb-' + v, el('button', { type: 'button', class: 'bp-subtab', role: 'tab', 'aria-selected': String(S[key] === v), onclick: () => go({ [key]: v }, 'tb-' + v), text }))));
+const twist = (id, open, name, flip) => mark(id, el('button', { type: 'button', class: 'bp-octw' + (open ? '' : ' is-closed'), 'aria-expanded': String(open), 'aria-label': (open ? 'Hide' : 'Show') + ' what is under ' + name, onclick: flip }, el('span', { class: 'bp-chev', 'aria-hidden': 'true' })));
+function fold(cls, key, head, body, redraw) {
+const closed = S.shut.has(key);
+const id = 'f-' + anchorToken(key);
+const flip = () => {
+if (closed) S.shut.delete(key);
+else S.shut.add(key);
+redraw();
+focusOn(id);
+};
+return el('section', { class: 'bp-' + cls }, mark(id, el('button', { type: 'button', class: 'bp-' + cls + '-h' + (closed ? ' is-closed' : ''), 'aria-expanded': String(!closed), onclick: flip }, el('span', { class: 'bp-chev', 'aria-hidden': 'true' }), head)), closed ? null : el('div', { class: 'bp-' + cls + '-b' }, [body].flat(3)));
+}
+const inline = (text) =>
+text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/).map((t) => {
+const a = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/.exec(t);
+return a ? el('a', { href: a[2], target: '_blank', rel: 'noopener noreferrer', text: a[1] }) : /^\*\*.+\*\*$/.test(t) ? el('b', { text: t.slice(2, -2) }) : /^`.+`$/.test(t) ? el('code', { text: t.slice(1, -1) }) : t;
+});
+function md(text) {
+const lines = text.split('\n');
+const out = [];
+const BLOCK = /^(#{1,4} |```|\||\s*[-*] |\d+\. )/;
+let i = 0;
+const take = (test) => {
+const got = [];
+while (i < lines.length && test(lines[i])) got.push(lines[i++]);
+return got;
+};
+while (i < lines.length) {
+const l = lines[i];
+const h = /^(#{1,4}) (.+)$/.exec(l);
+if (h) out.push(el('h' + Math.min(6, h[1].length + 3), { text: h[2] }));
+if (h || !l.trim()) i++;
+else if (/^```/.test(l)) {
+i++;
+out.push(el('pre', { class: 'bp-pre', text: take((x) => !/^```/.test(x)).join('\n') }));
+i++;
+} else if (/^\|/.test(l)) {
+const [head = [], ...rows] = take((x) => /^\|/.test(x)).map((r) => r.replace(/^\||\|\s*$/g, '').split('|').map((c) => c.trim())).filter((r) => !r.every((c) => /^:?-+:?$/.test(c)));
+out.push(table(head.map((t) => [t]), rows.map((r) => el('tr', null, r.map((c) => el('td', { class: 'wrap' }, inline(c)))))));
+} else if (/^(\s*[-*]|\d+\.) /.test(l)) out.push(el(/^\d/.test(l) ? 'ol' : 'ul', { class: 'bp-list' }, take((x) => /^(\s*[-*]|\d+\.) /.test(x)).map((x) => el('li', null, inline(x.replace(/^(\s*[-*]|\d+\.) /, ''))))));
+else out.push(el('p', null, inline([lines[i++], ...take((x) => x.trim() && !BLOCK.test(x))].join(' '))));
+}
+return out;
+}
+function field(n, f, label, id, next, tag) {
+const v = { name: str(n.rec.name), type: n.kind, ledBy: nameOf(n.rec.lead), notes: str(n.e.notes) }[f];
+const you = youTag(f in n.e);
+const c =
+f === 'type'
+? el('select', { 'aria-label': label }, [...new Set([...KINDS, v])].map((k) => el('option', { value: k, selected: k === v, text: k })))
+: tag
+? el('textarea', { 'aria-label': label, rows: 3, maxlength: 2000, text: v })
+: el('input', { type: 'text', 'aria-label': label, maxlength: 200, value: v, onkeydown: (e) => e.key === 'Enter' && focusOn(next) });
+c.addEventListener('change', () => {
+you.hidden = !setField(n, f, str(c.value));
+settle();
+});
+return el('span', { class: 'bp-f' }, mark(id, c), you);
+}
+function wrap(text, width, per) {
+const room = Math.max(8, Math.floor(width / per));
+const lines = [];
+let line = '';
+for (const w of text.split(/\s+/).filter(Boolean)) {
+if (!line || (line + ' ' + w).length <= room) line += (line ? ' ' : '') + w;
+else {
+lines.push(line);
+line = w;
+}
+}
+if (line) lines.push(line);
+const cut = (l) => (l.length > room ? l.slice(0, room - 1) + '…' : l);
+return lines.length > 3 ? [...lines.slice(0, 2).map(cut), cut(lines.slice(2).join(' '))] : lines.map(cut);
+}
+function face(n) {
+const r = n.rec;
+if (n.id === 'top') return [[uName(n), 'name'], ['Organization', 'sub']];
+const lead = nameOf(r.lead) ? 'Led by ' + nameOf(r.lead) : n.kind === 'Company' ? '' : 'Lead not stated';
+return [[uName(n), 'name'], [n.kind + (num(r.fte) === null ? '' : ' · ' + fte(r.fte)) + (n.kind === 'Company' && str(r.jurisdiction) ? ' · ' + cap(str(r.jurisdiction)) : ''), 'sub'], ...(lead ? [[lead, 'sub']] : []), ...(holder(n) && num(r.heldByParentPercent) !== null ? [[pct(r.heldByParentPercent) + ' held', 'sub']] : [])];
+}
+function named(n) {
+const names = uPeople(n).map((p) => str(p.name) || 'No name');
+return names.length ? [['People named', 'sub'], ...(names.length > 6 ? [...names.slice(0, 6), 'and ' + (names.length - 6) + ' more'] : names).map((t) => [t, 'name'])] : null;
+}
+function drawChart(W) {
+const trunk = [TOP];
+while (trunk[trunk.length - 1].kids.length === 1 && trunk[trunk.length - 1].kids[0].kind === 'Company') trunk.push(trunk[trunk.length - 1].kids[0]);
+const cols = trunk[trunk.length - 1].kids;
+const weight = (c) => c.kids.reduce((a, k) => a + 1 + weight(k), 0) + uPeople(c).length;
+const most = cols.length > 1 ? cols.reduce((a, c) => (weight(c) > weight(a) ? c : a)) : null;
+const busiest = most && weight(most) ? most : null;
+const parts = [];
+const link = (d) => parts.push(svgEl('path', { class: 'bp-oc-link', d }));
+const put = (x, y, w, rows, node, accent) => {
+const lines = rows.flatMap(([t, c]) => wrap(t, w - 20, c === 'name' ? 7.6 : 6.4).map((l) => [l, c]));
+const h = 16 * lines.length + 18;
+const g = svgEl('g', { class: 'bp-oc-box' + (accent ? ' is-accent' : '') + (node ? ' is-link' : '') }, svgEl('rect', { x, y, width: w, height: h, rx: 8 }), ...lines.map(([l, c], i) => svgEl('text', { x: x + w / 2, y: y + 21 + 16 * i, 'text-anchor': 'middle', class: 'bp-oc-' + c }, l)));
+if (node) {
+const id = 'oc-' + node.key;
+const open = () => openItem(node, UNITS, id);
+mark(id, g);
+g.setAttribute('tabindex', '0');
+g.setAttribute('role', 'button');
+g.setAttribute('aria-label', uName(node) + ', ' + node.kind.toLowerCase());
+g.addEventListener('click', open);
+g.addEventListener('keydown', (e) => {
+if (e.key !== 'Enter' && e.key !== ' ') return;
+e.preventDefault();
+open();
+});
+}
+parts.push(g);
+return h;
+};
+let y = 1;
+const row = (x0, w, depth, rows, node, accent, from) => {
+const x = x0 + Math.min(depth * 18, Math.max(0, w - 132));
+y += 10;
+link('M' + (x - 9) + ' ' + from + 'V' + (y + 17) + 'H' + x);
+y += put(x, y, x0 + w - x, rows, node, accent);
+};
+const branch = (x0, w, n, depth, accent, from) => {
+row(x0, w, depth, face(n), n, accent, from);
+const foot = y;
+if (named(n)) row(x0, w, depth + 1, named(n), null, false, foot);
+for (const k of n.kids) branch(x0, w, k, depth + 1, false, foot);
+};
+if (!cols.length || W >= cols.length * 168 + 20 * (cols.length - 1)) {
+const cx = W / 2;
+const rw = Math.min(340, W - 2);
+trunk.forEach((n, i) => {
+if (i) {
+link('M' + cx + ' ' + y + 'v20');
+y += 20;
+}
+y += put(cx - rw / 2, y, rw, face(n), n);
+});
+if (cols.length) {
+const n = cols.length;
+const cw = Math.min(260, (W - 2 - 20 * (n - 1)) / n);
+const left = (W - (cw * n + 20 * (n - 1))) / 2;
+const mid = (i) => left + i * (cw + 20) + cw / 2;
+link('M' + cx + ' ' + y + 'v10' + (n > 1 ? 'M' + mid(0) + ' ' + (y + 10) + 'H' + mid(n - 1) : ''));
+const top = y + 10;
+let bottom = top;
+cols.forEach((c, i) => {
+const x0 = mid(i) - cw / 2;
+link('M' + mid(i) + ' ' + top + 'v10');
+y = top + 10;
+y += put(x0, y, cw, face(c), c, c === busiest);
+if (named(c)) {
+link('M' + mid(i) + ' ' + y + 'v12');
+y += 12;
+y += put(x0, y, cw, named(c));
+}
+const foot = y;
+for (const k of c.kids) branch(x0, cw, k, 1, false, foot);
+bottom = Math.max(bottom, y);
+});
+y = bottom;
+}
+} else {
+trunk.forEach((n, i) => {
+if (i) {
+link('M10 ' + y + 'v10');
+y += 10;
+}
+y += put(1, y, W - 2, face(n), n);
+});
+const foot = y;
+for (const c of cols) branch(1, W - 2, c, 1, c === busiest, foot);
+}
+return svgEl('svg', { class: 'bp-oc', width: W, height: y + 1, viewBox: '0 0 ' + W + ' ' + (y + 1), role: 'group', 'aria-label': 'Organization chart' }, ...parts);
+}
+const PROMPT = 'Fill my Organizational Map with how we are organized: our companies and who holds each, our teams and who leads each, our people and who they report to, our sites, customers, suppliers and projects. Use the files I share, and name the file each record comes from.';
+function chartEmpty() {
+const pre = el('pre', { class: 'bp-pre', text: PROMPT });
+return el(
+'div',
+{ class: 'bp-ocempty' },
+el('h3', { class: 'bp-ocempty-h', text: 'Map your organization' }),
+el('p', { text: 'Your structure (the companies, divisions, departments and teams, and who leads each) lives in a grid on this page that you edit like a spreadsheet, and the map is drawn from it. Fill it in yourself, or paste this prompt into Claude with a file that shows how you are organized, and Claude fills it for you to correct.' }),
+pre,
+el('div', { class: 'bp-acts' }, btn('grid-open', 'Open the grid', () => go({ page: 'map', mp: 'org', ov: 'grid' }, 'gadd')), CLIP ? copier('Copy prompt', () => PROMPT, pre) : null),
+);
+}
+function chart() {
+const host = el('div');
+let last = 0;
+const draw = () => {
+const w = Math.max(280, host.clientWidth || 760);
+if (w === last) return;
+last = w;
+host.replaceChildren(drawChart(w));
+};
+draw();
+new ResizeObserver(draw).observe(host);
+return host;
+}
+function unitList() {
+const rows = [];
+const walk = (n, depth) => {
+const closed = S.closed.has(n.key);
+const flip = () => {
+if (closed) S.closed.delete(n.key);
+else S.closed.add(n.key);
+go({}, 'br-' + n.key);
+};
+rows.push(
+el(
+'tr',
+null,
+el('td', null, el('div', { class: 'bp-ocname-in', style: 'padding-left:' + depth * 20 + 'px' }, n.kids.length ? twist('br-' + n.key, !closed, uName(n), flip) : el('span', { class: 'bp-octw-sp' }), mark('ul-' + n.key, el('button', { type: 'button', class: 'bp-link' + (depth ? '' : ' bp-ocroot'), text: uName(n), onclick: () => openItem(n, UNITS, 'ul-' + n.key) })))),
+el('td', { class: 'dim', text: n.kind }),
+el('td', { text: nameOf(n.rec.lead, NONE) }),
+el('td', { class: 'num', text: exact(num(n.rec.fte)) }),
+),
+);
+if (!closed) n.kids.forEach((k) => walk(k, depth + 1));
+};
+walk(TOP, 0);
+return table([['Name'], ['Type'], ['Led by'], ['FTE', 'num']], rows);
+}
+function unitGrid() {
+const real = UNITS.filter((u) => u.id !== 'top');
+const rows = real.map((n, i) => {
+const at = Math.min(4, lvl(n));
+const sibs = n.up ? n.up.kids : [];
+const j = sibs.indexOf(n);
+const row = 'Row ' + (i + 1) + ': ';
+const next = real[i + 1] ? real[i + 1].key : '';
+return el(
+'tr',
+null,
+Array.from({ length: at - 1 }, () => el('td')),
+el('td', { colspan: 5 - at }, field(n, 'name', row + 'name, level ' + at, 'gn' + n.key, 'gn' + next)),
+el('td', null, field(n, 'type', row + 'type', 'gt' + n.key)),
+el('td', null, field(n, 'ledBy', row + 'led by', 'gl' + n.key, 'gl' + next)),
+el('td', { class: 'id', text: n.file.id == null ? NONE : n.id }),
+el('td', null, field(n, 'notes', row + 'notes', 'go' + n.key, 'go' + next)),
+el(
+'td',
+{ class: 'bp-gact' },
+pidOf(n.up)
+? ibtn('ga' + n.key, '‹', row + 'move up a level', () => {
+raise(n);
+commit('ga' + n.key, 'gn' + n.key);
+})
+: null,
+j > 0 && at + height(n) < 4
+? ibtn('gb' + n.key, '›', row + 'move under ' + uName(sibs[j - 1]), () => {
+place(n, sibs[j - 1].id);
+commit('gb' + n.key, 'gn' + n.key);
+})
+: null,
+n.kids.length
+? null
+: sure('gx' + n.key, '×', row + 'delete', () => {
+dropUnit(n);
+commit('gn' + next, 'gadd');
+}),
+),
+);
+});
+const addRow = () => {
+const last = real[real.length - 1];
+commit('gn' + addUnit(last ? pidOf(last.up) : null));
+};
+return el(
+'div',
+null,
+note('Each row is one unit, its name in the column of its level. Change any cell and the chart, the list and the summary follow at once. The arrows move a unit up a level or under the unit above it. ', youTag(true), ' marks a value you set, which Claude leaves alone. A unit with units under it is deleted last.'),
+table([['Level 1'], ['Level 2'], ['Level 3'], ['Level 4'], ['Type'], ['Led by'], ['ID'], ['Notes'], ['Move, delete']], rows, 'bp-grid'),
+el('div', { class: 'bp-acts' }, btn('gadd', '+ Add row', addRow)),
+);
+}
+const exHub = (name, pill, summary, data, sources, artifacts) => [name, pill, '', [['Summary', '', summary], ['Data', '', '', data.map((d, i) => [d, 'Data Product', '', i ? null : [['Summary'], ['Data', '', 'Tabular data: one row for each record'], ['Sources'], ['Artifacts'], ['Notes']]])], ['Sources', '', sources], ['Artifacts', '', artifacts], ['Notes']]];
+const exGroup = (name, kids) => [name, 'Group Hub', '', [['Summary'], ['Hubs', '', '', kids], ['Data'], ['Sources'], ['Artifacts'], ['Notes']]];
+const EXAMPLE = [
+'Workspace: Acme Equipment Co.',
+'',
+'',
+[
+['General Hub', '', 'Everything not yet assigned', [['Summary'], ['Data'], ['Sources'], ['Artifacts'], ['Notes']]],
+exGroup('Corporate Departments', [exHub('Finance', 'Functional Hub', 'Led by, Part of, Status, Headcount', ['Chart of accounts', 'Vendors', 'Agreements'], 'trial_balance_oct.xlsx, vendor_list.csv', 'Monthly close dashboard, Board deck'), ['Human Resources', 'Functional Hub'], ['Sales', 'Functional Hub']]),
+exGroup('Oklahoma Region', [exHub('Oklahoma City Branch', 'Operational Hub', 'Location, Operated by, In service since', ['People', 'Assets', 'Customers'], '', ''), ['Tulsa Branch', 'Operational Hub'], ['Rental Fleet', 'Operational Hub']]),
+exGroup('Projects', [exHub('New Branch Build-out', 'Project Hub', 'Sponsor, Start, Target end, Budget', [], '', ''), ['ERP Migration', 'Project Hub']]),
+],
+];
+function tree([name, pill, hint, kids, press], path, example) {
+const sub = arr(kids).filter(Boolean);
+const key = (example ? 'x' : 'o') + path;
+const open = S.onto.has(key) !== (example || !path);
+const flip = () => {
+if (S.onto.has(key)) S.onto.delete(key);
+else S.onto.add(key);
+go({}, key);
+};
+return el(
+'li',
+null,
+el('div', { class: 'bp-on-row' }, sub.length ? twist(key, open, name, flip) : el('span', { class: 'bp-octw-sp' }), el('div', { class: 'bp-on-main' }, press ? mark(key + 'n', el('button', { type: 'button', class: 'bp-link', text: name, onclick: () => press(key + 'n') })) : el('span', { class: path ? null : 'bp-ocroot', text: name }), pill ? el('span', { class: 'bp-pill', text: pill }) : null, hint ? el('span', { class: 'bp-muted', text: hint }) : null)),
+open && sub.length ? el('ul', null, sub.map((k, i) => tree(k, path + '-' + i, example))) : null,
+);
+}
+function ontology() {
+if (!HUBS.length) return [note("How a workspace's Hubs are organized. An example, using a made-up equipment company: the General Hub first, then Group Hubs holding Functional, Operational and Project Hubs, each with the same sections. Your own outline shows here once the map has Hubs."), el('ul', { class: 'bp-onto' }, tree(EXAMPLE, '', true))];
+const none = 'Nothing here yet';
+const names = (rows) => rows.map(([f]) => f).join(', ') || none;
+const product = (s, ring) => [s.name, 'Data Product', '', [['Summary', '', 'Tabular data, ' + plural(s.rows.length, 'record', 'records')], ['Data', '', s.cols.map(([h]) => h).join(', ')], ['Sources', '', names(files([s]))], ['Artifacts', '', none], ['Notes', '', none]], (id) => openItem(s, ring, id)];
+const data = (sets) => ['Data', '', sets.length ? '' : none, sets.map((s) => product(s, sets))];
+const node = (h, ring) => [h.name, h.type + ' Hub', '', [['Summary', '', h.kv.map(([k]) => k).join(', ') || h.desc], h.kids.length ? ['Hubs', '', '', h.kids.map((k) => node(k, h.kids))] : null, data(h.sets), ['Sources', '', names(hubFiles(h))], ['Artifacts', '', none], ['Notes', '', notesOf(h) || none]], (id) => openItem(h, ring, id)];
+const general = ['General Hub', '', 'Everything shared so far', [['Summary', '', 'Files shared, data products started, Hubs'], data(SETS), ['Sources', '', names(files())], ['Artifacts', '', none], ['Notes', '', none]], () => go({ page: 'hubs', hp: 'general' }, 'tb-general')];
+return [note("How this workspace's Hubs are organized. The General Hub first, then each Hub and the Hubs under it, every one with the same sections. Use the arrows to show or hide what is under a node, and press a name to open it."), el('ul', { class: 'bp-onto' }, tree(['Workspace: ' + (str(D.company && D.company.name) || 'Your organization'), '', '', [general, ...HUBS.map((h) => node(h, HUBS))]], '', false))];
+}
+function mapPage() {
+const org = S.mp === 'org';
+return el(
+'div',
+null,
+el('div', { class: 'bp-blockhead' }, el('h2', { class: 'bp-h2', text: 'Organization Map' }), org && TOP ? toggle('Show the structure as', 'ov', [['chart', 'Chart', 'map'], ['list', 'List', 'list'], ['grid', 'Grid', 'grid']]) : null),
+note('How we fit together. The companies of the group, the teams under them, and who leads each, drawn from the files you share and from what you set here.'),
+tabs('Organization Map', 'mp', [['org', 'Organization'], ['onto', 'Ontology']]),
+el('div', { class: 'bp-tabbody' }, !org ? ontology() : S.ov === 'grid' ? unitGrid() : !TOP ? chartEmpty() : S.ov === 'list' ? unitList() : chart()),
+);
+}
+function summaryPage() {
+const c = D.company || {};
+const w = D.workforce || {};
+const asOf = isMonth(w.asOf) ? monthName(w.asOf) : '';
+let no = 0;
+const sec = (title, ...kids) => el('section', { class: 'bp-ps' }, el('span', { class: 'bp-ps-no', text: String(++no).padStart(2, '0') }), el('h3', { class: 'bp-ps-h', text: title }), ...kids.flat());
+const para = (text) => (text ? el('p', { class: 'bp-ps-p', text: stops(text) }) : null);
+const none = (text) => el('p', { class: 'bp-ps-p is-empty', text: 'Not shared yet. ' + text });
+const fig = (value, label) => el('div', { class: 'bp-fig' }, el('b', { text: value }), el('span', { text: label }));
+const some = (names) => words(names.length > 8 ? [...names.slice(0, 8), (names.length - 8) + ' more'] : names);
+const nm = (r) => str(r.name) || 'one with no name';
+const companies = UNITS.filter((u) => u.kind === 'Company');
+const kinds = [...new Set(TEAMS.map((u) => u.kind))];
+const many = (k, n) => (n === 1 ? k : k + 's');
+const figs = [
+num(w.totalFte) === null ? null : fig(exact(w.totalFte), 'FTE' + (asOf ? ', ' + asOf : '')),
+companies.length ? fig(count(companies.length), companies.length === 1 ? 'Company' : 'Companies') : null,
+TEAMS.length ? fig(count(TEAMS.length), many(kinds.length === 1 ? kinds[0] : 'Unit', TEAMS.length)) : null,
+D.sites.length ? fig(count(D.sites.length), D.sites.length === 1 ? 'Site' : 'Sites') : null,
+].filter(Boolean);
+const who = sec('Who we are', figs.length ? el('div', { class: 'bp-figs' }, figs) : null, para(str(c.description)) || none('A line or two on what the business does.'));
+const lead = leadCo();
+const p = isObj(c.periods) ? c.periods : {};
+const glance = [
+['Top company', TOP && TOP.kind === 'Company' && TOP !== HOME ? uName(TOP) : ''],
+['Registered in', lead ? cap(str(lead.rec.jurisdiction)) : ''],
+['Incorporated', lead && isDay(lead.rec.incorporatedOn) ? dayName(lead.rec.incorporatedOn) : ''],
+['Headcount', num(w.totalFte) === null ? '' : fte(w.totalFte) + (asOf ? ', ' + asOf : '')],
+['Open roles', num(w.openRoles) === null ? '' : count(w.openRoles)],
+['Planned hires', num(w.plannedHires) === null ? '' : count(w.plannedHires)],
+['Annual payroll', num(w.annualPayroll) === null ? '' : money(w.annualPayroll)],
+['Books', isMonth(p.first) && isMonth(p.last) ? monthName(p.first) + ' to ' + monthName(p.last) : ''],
+['Money in', D.company ? moneyUnit() : ''],
+].filter(([, v]) => v);
+const aside = el('aside', { class: 'bp-glance', 'aria-label': 'At a glance' }, el('p', { class: 'bp-gl-name', text: str(c.name) || 'Your company' }), el('p', { class: 'bp-gl-tag', text: 'At a glance' }), glance.length ? kvList(glance) : el('p', { class: 'bp-muted', text: 'Not shared yet.' }));
+const held = companies.filter(holder).map((n) => uName(n) + ' is ' + (num(n.rec.heldByParentPercent) === null ? '' : pct(n.rec.heldByParentPercent) + ' ') + 'held by ' + uName(n.up));
+const group = !companies.length ? '' : companies.length === 1 ? uName(companies[0]) + ' is the one company on file.' : 'The group is ' + count(companies.length) + ' companies' + (TOP.kind === 'Company' ? ', headed by ' + uName(TOP) : '') + '.' + (held.length ? ' ' + words(held) + '.' : '');
+const byOf = new Map();
+for (const h of D.holders) {
+const key = refId(h.of) === null ? 'name ' + nameOf(h.of) : 'id ' + refId(h.of);
+if (!byOf.has(key)) byOf.set(key, { of: h.of, names: [] });
+byOf.get(key).names.push(nm(h) + (num(h.heldPercent) === null ? '' : ' (' + pct(h.heldPercent) + ')'));
+}
+const ofName = (ref) => nameOf(ref, 'A company not stated');
+const tell = (ref) => {
+const rec = D.entities.find((e) => same(ref, e));
+return (rec && str(rec.registrationNumber) && 'no. ' + str(rec.registrationNumber)) || refId(ref);
+};
+const owners = [...byOf.values()]
+.map((g, _, all) => ofName(g.of) + (all.some((x) => x !== g && ofName(x.of) === ofName(g.of)) && tell(g.of) ? ' (' + tell(g.of) + ')' : '') + ' is held by ' + words(g.names) + '.')
+.join(' ');
+const teamText = (t) => {
+const facts = [num(t.fte) === null ? '' : fte(t.fte), nameOf(t.lead) ? 'led by ' + nameOf(t.lead) : ''].filter(Boolean).join(', ');
+return nm(t) + (facts ? ' (' + facts + ')' : '');
+};
+const teams = kinds.map((k) => {
+const of = TEAMS.filter((u) => u.kind === k);
+return count(of.length) + ' ' + many(k.toLowerCase(), of.length) + ': ' + words(of.map((u) => teamText(u.rec))) + '.';
+});
+const board = D.people.filter((x) => x.director === true).length;
+const people = D.people.length ? 'The files name ' + plural(D.people.length, 'person', 'people') + (board ? ', ' + count(board) + ' of them ' + (board === 1 ? 'a director' : 'directors') : '') + (num(w.totalFte) === null ? '.' : '; the headcount of ' + fte(w.totalFte) + ' also counts the people they do not name.') : '';
+const org = [group, owners, ...teams, people].filter(Boolean);
+const orgSec = sec('Our organization', org.length ? org.map(para) : none('The companies of the group, the teams and who leads each.'), TOP ? chart() : null);
+const siteText = D.sites.length ? plural(D.sites.length, 'site', 'sites') + ': ' + words(D.sites.map((s) => nm(s) + (num(s.fte) === null ? '' : ' (' + fte(s.fte) + ')'))) + '.' : '';
+const lands = [...new Set(companies.map((n) => str(n.rec.jurisdiction)).filter(Boolean))];
+const where = [siteText, lands.length ? (companies.length === 1 ? 'The company is' : 'The companies are') + ' registered in ' + words(lands) + '.' : ''].filter(Boolean);
+const trade = (rows, one, many) => {
+if (!rows.length) return [];
+const first = rows.flatMap((r) => list(r.attributes)).find((a) => a.unit === 'money' && str(a.label));
+const ranked = first ? rows.filter((r) => num((attrOf(r, str(first.label)) || {}).value) !== null) : [];
+const top = ranked.length > 1 ? ranked.reduce((a, r) => (attrOf(r, str(first.label)).value > attrOf(a, str(first.label)).value ? r : a)) : null;
+return [plural(rows.length, one, many) + ' on file: ' + some(rows.map(nm)) + '.', top ? 'The largest by ' + str(first.label).toLowerCase() + ' is ' + nm(top) + ', at ' + money(attrOf(top, str(first.label)).value) + '.' : ''].filter(Boolean);
+};
+const states = ['active', 'planned', 'on_hold', 'done'].map((s) => [s, D.projects.filter((x) => x.status === s).length]).filter(([, n]) => n);
+const off = D.projects.filter((x) => x.health === 'at_risk' || x.health === 'off_track');
+const budget = sum(D.projects.map((x) => x.budget));
+const spent = sum(D.projects.map((x) => x.spent));
+const projects = D.projects.length
+? [
+plural(D.projects.length, 'project', 'projects') + (states.length ? ': ' + words(states.map(([s, n]) => count(n) + ' ' + s.replace('_', ' '))) : '') + '.',
+off.length ? 'At risk or off track: ' + words(off.map(nm)) + '.' : '',
+budget !== null ? 'Stated budgets add to ' + money(budget) + (spent === null ? '' : ', with ' + money(spent) + ' spent') + '.' : spent === null ? '' : 'Stated spend adds to ' + money(spent) + '; no budget is stated.',
+].filter(Boolean)
+: [];
+const lack = (rows, test, what, one, many) => {
+const miss = rows.filter(test);
+return miss.length ? [what + ' ' + plural(miss.length, one, many) + ' (' + some(miss.map(nm)) + ')'] : [];
+};
+const fileTeams = TEAMS.filter((u) => u.src === 'team').map((u) => u.rec);
+const gaps = D.company
+? [
+...(D.workforce ? [] : ['a headcount']),
+...lack(fileTeams, (t) => !nameOf(t.lead), 'a lead for', 'team', 'teams'),
+...lack(fileTeams, (t) => num(t.fte) === null, 'FTE for', 'team', 'teams'),
+...lack(D.sites, (s) => num(s.fte) === null, 'FTE for', 'site', 'sites'),
+...lack(D.people, (x) => !nameOf(x.team), 'a team for', 'person', 'people'),
+...lack(companies.filter(holder).map((n) => n.rec), (r) => num(r.heldByParentPercent) === null, 'the share held of', 'company', 'companies'),
+...[['companies', D.entities], ['shareholders', D.holders], ['teams', D.teams], ['people', D.people], ['sites', D.sites], ['customers', D.customers], ['suppliers', D.suppliers], ['projects', D.projects]].filter(([, rows]) => !rows.length).map(([what]) => 'any ' + what),
+]
+: [];
+const fileList = files();
+const fill = (lines, hint) => (lines.length ? lines.map(para) : none(hint));
+return el(
+'div',
+null,
+el('h2', { class: 'bp-h2', text: 'Executive Summary' }),
+note('Start here. What the files shared so far say about the business, section by section. Each line is made of the records behind this page; a section with nothing to draw on says so.'),
+el('div', { class: 'bp-sumgrid' }, el('div', { class: 'bp-sum' }, who), aside),
+el(
+'div',
+{ class: 'bp-sd' },
+orgSec,
+sec('Where we operate', fill(where, 'The sites the business runs and where its companies are registered.')),
+sec('Customers', fill(trade(D.customers, 'customer', 'customers'), 'Who the business sells to.')),
+sec('Suppliers', fill(trade(D.suppliers, 'supplier', 'suppliers'), 'Who the business buys from.')),
+sec('Projects', fill(projects, 'The work under way, with its owner, dates and budget.')),
+sec('Not stated yet', !D.company ? none('Once records are in, this lists what they leave out.') : gaps.length ? [para('The files shared so far do not state:'), el('ul', { class: 'bp-list' }, gaps.map((g) => el('li', { text: g })))] : para('Nothing this map reads is missing from the files.')),
+sec('Sources', fileList.length ? el('ul', { class: 'bp-list' }, fileList.map(([f, n]) => el('li', null, el('b', { text: f }), ': ' + plural(n, 'record', 'records')))) : none('The files each record comes from.')),
+),
+);
+}
+const hubMeta = (h) => [h.kids.length ? plural(h.kids.length, 'Hub', 'Hubs') : '', plural(h.sets.length, 'data product', 'data products')].filter(Boolean).join(' · ');
+const fileItems = (rows) => (rows.length ? rows.map(([f, n]) => el('div', { class: 'bp-hitem' }, el('span', { class: 'bp-hitem-name', text: f }), el('span', { class: 'bp-hitem-det', text: plural(n, 'record', 'records') }))) : nothing());
+const notesOf = (h) => (h.unit ? str(h.unit.e.notes) : '');
+function generalHub() {
+const fileList = files();
+const sect = (key, label, detail, n, body) => fold('hsec', key, [el('span', { class: 'bp-hsec-label', text: label }), el('span', { class: 'bp-hsec-detail bp-hide-n', text: detail }), el('span', { class: 'bp-hsec-n', text: count(n) })], body, render);
+return el(
+'div',
+{ class: 'bp-hgen' },
+el(
+'div',
+{ class: 'bp-hgen-banner' },
+el('div', { class: 'bp-sumblock' }, el('h3', { class: 'bp-gl-name', text: 'Your first Hub.' }), el('p', { class: 'bp-sumdesc', text: 'Everything you share lands here first: the records Claude has read and the files they come from. From here each data product moves to the Hub that owns it.' }), kvList([['Company', str(D.company && D.company.name) || NONE], ['Files shared', count(fileList.length)], ['Data products started', count(SETS.length)], ['Hubs', count(everyHub().length)], ['Artifacts', count(0)]])),
+),
+sect('data', 'Data', 'The records read so far, one data product for each kind', SETS.length, SETS.length ? SETS.map((s, i) => mark('gs-' + i, el('button', { type: 'button', class: 'bp-hitem', onclick: () => openItem(s, SETS, 'gs-' + i) }, el('span', { class: 'bp-hitem-name', text: s.name }), el('span', { class: 'bp-hitem-det', text: plural(s.rows.length, 'record', 'records') }), el('span', { class: 'bp-open', text: 'Open' })))) : nothing()),
+sect('sources', 'Sources', 'The files the records come from', fileList.length, fileItems(fileList)),
+sect('artifacts', 'Artifacts', 'Pages and reports made from this data', 0, nothing()),
+);
+}
+function hubCard(h, i, ring) {
+return mark('hc-' + i, el('button', { type: 'button', class: 'bp-hcard', onclick: () => openItem(h, ring, 'hc-' + i) }, el('span', { class: 'bp-hcard-top' }, icon(h.type), el('span', { class: 'bp-hcard-type bp-pill', text: h.type }), h.you ? youTag(true) : null), el('span', { class: 'bp-hcard-name', text: h.name }), el('span', { class: 'bp-hcard-desc', text: h.desc }), el('span', { class: 'bp-hcard-meta', text: hubMeta(h) })));
+}
+function hubForm() {
+const name = mark('hf-name', el('input', { type: 'text', maxlength: 80, placeholder: 'Name of the new Hub', 'aria-label': 'Name of the new Hub' }));
+const kind = el('select', { 'aria-label': 'Kind of Hub' }, HUB_TYPES.map((t) => el('option', { value: t, text: t })));
+const say = el('p', { class: 'bp-muted', role: 'status' });
+const add = () => {
+const hub = { type: kind.value, name: str(name.value) };
+if (!hub.name || everyHub().some((h) => editKey(h) === editKey(hub))) {
+say.textContent = hub.name ? 'That name is taken by another ' + hub.type + ' Hub.' : 'Give the Hub a name.';
+return name.focus();
+}
+const was = E.hubs.findIndex((h) => editKey(h) === editKey(hub));
+if (was < 0) E.hubs.push(hub);
+else E.hubs.splice(was, 1);
+Object.assign(S, { adding: false, hp: 'all' });
+commit('hadd');
+};
+name.addEventListener('keydown', (e) => e.key === 'Enter' && add());
+return el('div', { class: 'bp-form' }, el('div', { class: 'bp-acts' }, el('span', { class: 'bp-f' }, name), el('span', { class: 'bp-f' }, kind), btn('hf-add', 'Add Hub', add), btn('hf-no', 'Cancel', () => go({ adding: false }, 'hadd'))), say);
+}
+function hubsPage() {
+const ring = LOOSE ? [...HUBS, LOOSE] : HUBS;
+const all = !ring.length ? el('div', { class: 'bp-hempty' }, el('p', { text: 'No Hubs yet. Hubs are proposed once the map has teams, companies, sites or projects, and you can add your own.' })) : el('div', { class: 'bp-cards' + (S.hv === 'list' ? ' is-list' : '') }, ring.map((h, i) => hubCard(h, i, ring)));
+return el(
+'div',
+null,
+el('div', { class: 'bp-blockhead' }, el('h2', { class: 'bp-h2', text: 'Hubs' }), el('div', { class: 'bp-acts' }, S.hp === 'all' && ring.length ? toggle('Show the Hubs as', 'hv', [['cards', 'Cards', 'hubs'], ['list', 'List', 'list']]) : null, mark('hadd', el('button', { type: 'button', class: 'bp-btn', 'aria-expanded': String(S.adding), text: '+ Add Hub', onclick: () => go({ adding: !S.adding }, 'hf-name', 'hadd') })))),
+note('One Hub for each part of the business that keeps its own data. ', el('b', { text: 'Group' }), ' Hubs organize other Hubs. ', el('b', { text: 'Functional' }), ' Hubs follow teams and companies, ', el('b', { text: 'Operational' }), ' Hubs the things you run, and ', el('b', { text: 'Project' }), ' Hubs work with a start and an end.'),
+S.adding ? hubForm() : null,
+tabs('Hubs', 'hp', [['general', 'General'], ['all', 'All Hubs']]),
+el('div', { class: 'bp-tabbody' }, S.hp === 'general' ? generalHub() : all),
+);
+}
+const DOCS = [
+{
+id: 'convention',
+title: 'Convention',
+status: 'draft',
+body: '# Convention\n\nHow Claude keeps this map. It stays a draft until you approve it.\n\n## The ontology\n\n- A **workspace** holds Hubs, and a Hub holds data products.\n- Every node has five sections: Summary, Data, Sources, Artifacts and Notes.\n- A data product holds tabular data: one row for each record.\n\n## Where facts come from\n\n| Kind | Source | Shown as |\n| --- | --- | --- |\n| Stated | A file you shared | The name of the file |\n| From you | A value you set on the page | The mark `you` |\n| Derived | Worked out from the records | No source of its own |\n\n## Rules\n\n1. One source for each thing: a record names one file.\n2. A value you set wins over the file, and Claude leaves it alone.\n3. A fact no file states and you did not set stays empty. Claude never fills it in.',
+},
+];
+const docs = () => [...DOCS.map((d) => E.docs.find((x) => x.id === d.id) || d), ...E.docs.filter((x) => !DOCS.some((d) => d.id === x.id))];
+const README = 'This artifact is one HTML page with one data block: the script element with the id proxa-sample-data. To change the map, rewrite that block and publish the page again. Never edit the HTML around it. What a file states goes in "collections", each record with its "source". What the person sets by hand goes in "edits": when they paste edits copied from the page, put them in place of the "edits" value there and change nothing else. Keep "edits" when you fill the records again, never mark a document approved yourself, and never invent a value: what no file and no person states stays empty.';
+function forClaude() {
+const all = docs();
+const at = all.findIndex((x) => x.id === S.doc);
+const d = all[at];
+const ok = (x) => x.status === 'approved';
+const pill = (x) => el('span', { class: 'bp-pill' + (ok(x) ? ' is-ok' : ''), text: ok(x) ? 'Approved' : 'Draft' });
+const put = (patch) => {
+E.docs = [...E.docs.filter((x) => x.id !== d.id), { ...d, ...patch }];
+S.docEdit = false;
+commit('dc-edit');
+};
+const text = d ? el('textarea', { class: 'bp-ta', rows: 16, 'aria-label': 'Text of ' + d.title, text: str(d.body) }) : null;
+const pre = el('pre', { class: 'bp-pre', text: README });
+return [
+el('h3', { class: 'bp-ps-h', text: 'For Claude' }),
+el('p', { text: 'How Claude works on this map. Claude drafts these documents and keeps them current. You edit and approve them, and Claude follows the approved version. Each one stays a draft until you approve it.' }),
+el('div', { class: 'bp-docs' }, all.map((x, i) => mark('dl-' + i, el('button', { type: 'button', class: 'bp-hitem', 'aria-expanded': String(x === d), onclick: () => go({ doc: x === d ? '' : x.id, docEdit: false }, 'dl-' + i) }, el('span', { class: 'bp-hitem-name', text: str(x.title) || x.id }), pill(x), el('span', { class: 'bp-open', text: x === d ? 'Close' : 'Open' }))))),
+d
+? el(
+'div',
+{ class: 'bp-doc' },
+el('p', { class: 'bp-muted', text: ok(d) ? 'Approved' : 'Draft · waiting for your approval' }),
+el(
+'div',
+{ class: 'bp-acts' },
+S.docEdit
+? [btn('dc-save', 'Save', () => (text.value === str(d.body) ? go({ docEdit: false }, 'dc-edit') : put({ body: String(text.value), previous: str(d.body), status: 'draft' }))), btn('dc-no', 'Cancel', () => go({ docEdit: false }, 'dc-edit'))]
+: [ok(d) ? null : btn('dc-ok', 'Approve', () => put({ status: 'approved' })), btn('dc-edit', 'Edit', () => go({ docEdit: true }, 'dc-text')), d.previous == null ? null : btn('dc-back', 'Restore previous', () => put({ body: d.previous, previous: str(d.body), status: 'draft' })), btn('dc-close', 'Close', () => go({ doc: '' }, 'dl-' + at))],
+),
+S.docEdit ? mark('dc-text', text) : el('div', { class: 'bp-md' }, md(str(d.body))),
+)
+: null,
+fold('dsec', 'readme', el('span', { text: 'README for Claude' }), [pre, el('div', { class: 'bp-acts' }, copier('Copy', () => README, pre))], render),
+];
+}
+function aboutPage() {
+const p = (text) => el('p', { text });
+const li = (b, text) => el('li', null, el('b', { text: b }), text);
+const h = (text) => el('h3', { class: 'bp-ps-h', text });
+return el(
+'div',
+{ class: 'bp-about' },
+el('h2', { class: 'bp-h2', text: 'About' }),
+h('How the map is organized'),
+p('The map describes one workspace: everything the business keeps, in one place. A workspace is a tree of nodes, and every node has the same five sections.'),
+el('ul', { class: 'bp-list' }, li('Summary', ': what the node is.'), li('Data', ': what it contains.'), li('Sources', ': where that came from, the files upstream of it.'), li('Artifacts', ': what is built from it, the pages and reports downstream of it.'), li('Notes', ': anything else worth knowing.')),
+p('There are three kinds of node.'),
+el(
+'ul',
+{ class: 'bp-list' },
+li('A Hub', ' is a domain: a part of the business that owns its data. A Functional Hub follows a team or a company, an Operational Hub something the business runs day to day, such as a site, and a Project Hub work with a start and an end. The General Hub holds everything not yet assigned.'),
+li('A Group Hub', ' is a parent domain: it organizes other Hubs and holds no work of its own.'),
+li('A data product', ' is one kind of record a Hub keeps, such as its people or its milestones. It holds tabular data: one row for each record, and a column for each fact the files state.'),
+),
+p('The schema is flexible: a data product takes the columns its records bring, so customers and suppliers show whichever attributes their files state. Each node has one owner, the Hub it sits in. On the Organization Map page, the Organization tab shows the structure the Hubs follow and the Ontology tab shows the workspace as an outline.'),
+h('Where it comes from'),
+p('Every unit, Hub and data product on this map is drawn from the records in this page, and each record names the file it came from. A value you set on the page carries the mark "you" and names you as its source, not a file. Nothing is added that neither a record nor you state: a figure the files leave out shows as a dash, and a section with nothing to draw on says so.'),
+h('Changing it'),
+p('Edit the structure in the grid or in the panel of a unit, add or delete a Hub, and edit or approve a document below. Each change redraws the whole map at once, so the summary, the chart and the Hubs always agree. The page saves nothing by itself: while a change is on the page only, a bar at the foot of the page counts the changes and copies them for Claude, who writes them into the data of the map so they last. To change what the files state, share another file with Claude.'),
+forClaude(),
+);
+}
+function behind(off) {
+for (let n = drawerEl; n.parentElement && n.tagName !== 'BODY'; n = n.parentElement) for (const s of n.parentElement.children) if (s !== n) s.toggleAttribute('inert', off);
+}
+function openItem(item, ring, back) {
+if (back) S.back = back;
+S.sel = { item, ring };
+S.edit = false;
+drawer();
+focusOn('bp-close');
+}
+function closeDrawer() {
+S.sel = null;
+drawer();
+focusOn(S.back, 'tb-all', 'tb-org');
+}
+const setTable = (s) => {
+const src = s.rows.some((r) => srcText(r));
+return table([...s.cols.map(([h, , cls]) => [h, cls]), ...(src ? [['Source']] : [])], s.rows.map((r) => el('tr', null, s.cols.map(([, value, cls]) => el('td', { class: cls, text: value(r) })), src ? el('td', { class: 'dim', text: srcText(r) || NONE }) : null)));
+};
+const label = (it) => (it.t === 'unit' ? [it.kind, uName(it)] : [it.t === 'set' ? 'Data product' : it.type === 'Unassigned' ? 'Data products' : it.type + ' Hub', it.name]);
+const jump = (to, ring) => el('button', { type: 'button', class: 'bp-hitem', onclick: () => openItem(to, ring) }, el('span', { class: 'bp-hitem-name', text: label(to)[1] }), el('span', { class: 'bp-hitem-det', text: to.t === 'set' ? plural(to.rows.length, 'record', 'records') : label(to)[0] }), el('span', { class: 'bp-open', text: 'Open' }));
+function unitStructure(n) {
+const real = n.id !== 'top';
+const here = (f) => f in n.e;
+if (!S.edit) {
+return [
+real ? kvList([['Name', 'name', uName(n)], ['Type', 'type', n.kind], ['Led by', 'ledBy', nameOf(n.rec.lead, NONE)], ['Part of', 'partOf', pidOf(n.up) ? uName(n.up) : 'Nothing (top level)'], ['Notes', 'notes', str(n.e.notes) || NONE]].map(([k, f, v]) => [k, [v, here(f) ? [' ', youTag(true)] : null]])) : null,
+n.kids.length ? [el('p', { class: 'bp-muted', text: 'Includes' }), n.kids.map((k) => jump(k, n.kids))] : null,
+el(
+'div',
+{ class: 'bp-acts' },
+btn('bp-edit', 'Edit', () => {
+S.edit = true;
+drawer();
+focusOn('sf-name', 'sa-name');
+}),
+),
+];
+}
+const lab = (text, control) => el('label', { class: 'bp-lab' }, el('span', { text }), control);
+const inside = (u) => {
+for (let p = u; p; p = p.up) if (p === n) return true;
+return false;
+};
+const hosts = UNITS.filter((u) => u.id !== 'top' && !inside(u) && lvl(u) + 1 + height(n) <= 4);
+const part = mark('sf-part', el('select', { 'aria-label': 'Part of' }, el('option', { value: '', selected: !pidOf(n.up), text: 'Nothing (top level)' }), hosts.map((u) => el('option', { value: u.id, selected: u === n.up, text: uName(u) }))));
+part.addEventListener('change', () => {
+place(n, part.value || null);
+commit('sf-part');
+});
+const swap = (i, d) => {
+const ids = n.kids.map((k) => k.id);
+[ids[i], ids[i + d]] = [ids[i + d], ids[i]];
+entry(n.id).order = ids;
+commit('s' + (d < 0 ? 'u' : 'd') + (i + d), 's' + (d < 0 ? 'd' : 'u') + (i + d));
+};
+const name = mark('sa-name', el('input', { type: 'text', maxlength: 200, placeholder: 'Name of the new unit', 'aria-label': 'Name of the new unit' }));
+const add = () => {
+if (!str(name.value)) return name.focus();
+addUnit(pidOf(n), str(name.value));
+commit('sa-name');
+};
+name.addEventListener('keydown', (e) => e.key === 'Enter' && add());
+return [
+real ? el('div', { class: 'bp-form' }, lab('Name', field(n, 'name', 'Name', 'sf-name')), lab('Type', field(n, 'type', 'Type', 'sf-type')), lab('Led by', field(n, 'ledBy', 'Led by', 'sf-led')), lab('Part of', el('span', { class: 'bp-f' }, part, youTag(here('partOf')))), lab('Notes', field(n, 'notes', 'Notes', 'sf-notes', '', true))) : null,
+note('A change is in as you leave a field, and shows in the grid, the chart and the list. ', youTag(true), ' marks a value you set.'),
+el('p', { class: 'bp-muted', text: 'Includes · ' + count(n.kids.length) }),
+n.kids.map((k, i) =>
+el(
+'div',
+{ class: 'bp-hitem' },
+el('span', { class: 'bp-hitem-name', text: uName(k) }),
+el('span', { class: 'bp-hitem-det', text: k.kind }),
+i ? ibtn('su' + i, '↑', 'Move ' + uName(k) + ' up', () => swap(i, -1)) : null,
+i < n.kids.length - 1 ? ibtn('sd' + i, '↓', 'Move ' + uName(k) + ' down', () => swap(i, 1)) : null,
+k.kids.length
+? null
+: sure('sx' + i, '×', 'Delete ' + uName(k), () => {
+dropUnit(k);
+commit('sa-name', 'sf-name');
+}),
+),
+),
+lvl(n) < 4 ? el('div', { class: 'bp-acts' }, el('span', { class: 'bp-f' }, name), btn('sa-add', 'Add unit', add)) : null,
+el(
+'div',
+{ class: 'bp-acts' },
+btn('sf-done', 'Done', () => {
+S.edit = false;
+drawer();
+focusOn('bp-edit');
+}),
+),
+];
+}
+function about(item) {
+if (item.t === 'set') {
+const from = files([item]);
+return { desc: plural(item.rows.length, 'record', 'records') + ', as the files state them.', kv: [], secs: [['Summary', null, kvList([['Part of', item.hub], ['Holds', 'Tabular data'], ['Records', count(item.rows.length)]])], ['Data', item.rows.length, setTable(item)], ['Sources', from.length, fileItems(from)], ['Artifacts', 0, nothing()], ['Notes', 0, nothing()]] };
+}
+if (item.t === 'hub') {
+const from = hubFiles(item);
+const drop = () => {
+const was = E.hubs.findIndex((h) => editKey(h) === editKey(item));
+if (was < 0) E.hubs.push({ type: item.type, name: item.name, removed: true });
+else E.hubs.splice(was, 1);
+commit(S.back, 'tb-all', 'tb-onto');
+};
+return {
+desc: item.desc,
+kv: item.kv,
+secs: [item.unit ? ['Structure', 1, jump(item.unit, UNITS)] : null, item.kids.length ? ['Hubs', item.kids.length, item.kids.map((k) => jump(k, item.kids))] : null, ['Data', item.sets.length, item.sets.length ? item.sets.map((s) => jump(s, item.sets)) : nothing()], ['Sources', from.length, fileItems(from)], ['Artifacts', 0, nothing()], ['Notes', notesOf(item) ? 1 : 0, notesOf(item) ? el('p', { class: 'bp-sumdesc', text: notesOf(item) }) : nothing()]],
+foot: item.type === 'Unassigned' ? null : [sure('bp-del', 'Delete Hub', 'Delete this Hub', drop), el('span', { class: 'bp-muted', text: 'Its data stays in the General Hub.' })],
+};
+}
+const r = item.rec;
+const struct = ['Structure', item.kids.length || null, unitStructure(item)];
+if (S.edit) return { desc: '', kv: [], secs: [struct] };
+if (item.id === 'top') return { desc: 'The business as a whole: no one company on file heads it.', kv: [], secs: [struct] };
+if (item.kind === 'Company') {
+const owners = D.holders.filter((h) => same(h.of, r));
+return {
+desc: ([cap(str(r.legalForm)), str(r.jurisdiction) && 'registered in ' + str(r.jurisdiction)].filter(Boolean).join(', ') || 'A company of the group') + '.',
+kv: [['Registry', cap([str(r.registry), str(r.registrationNumber) && 'no. ' + str(r.registrationNumber)].filter(Boolean).join(', '))], ['Incorporated', isDay(r.incorporatedOn) ? dayName(r.incorporatedOn) : ''], ['Held by', holder(item) ? [pc(r.heldByParentPercent), uName(item.up)].filter((x) => x !== NONE).join(' by ') : ''], ['Source', srcText(r)]],
+secs: [struct, owners.length ? ['Shareholders', owners.length, setTable(set('Shareholders', 'holders', owners))] : null],
+};
+}
+const total = D.workforce ? num(D.workforce.totalFte) : null;
+const of = uPeople(item);
+return {
+desc: nameOf(r.lead) ? 'Led by ' + nameOf(r.lead) + '.' : (item.src === 'you' ? 'You name' : 'The files name') + ' no lead for this ' + item.kind.toLowerCase() + '.',
+kv: [['FTE', exact(num(r.fte))], ['Of the headcount', num(r.fte) !== null && total > 0 ? shareText(r.fte, total) : ''], ['Source', srcText(r)]],
+secs: [struct, ['People named', of.length, of.length ? setTable(set('People', 'people', of)) : el('p', { class: 'bp-muted', text: (item.src === 'you' ? 'No file names' : 'The files name') + ' no one on this ' + item.kind.toLowerCase() + '.' })]],
+};
+}
+const kindEl = el('span', { class: 'bp-p-kind' });
+const nameEl = el('h2', { class: 'bp-p-name' });
+const posEl = el('span', { class: 'bp-p-pos' });
+const panel = el('aside', { class: 'bp-panel', role: 'dialog', 'aria-modal': 'true' });
+const scrim = el('div', { class: 'bp-scrim', onclick: () => closeDrawer() });
+function title() {
+const { item, ring } = S.sel;
+const [kind, name] = label(item);
+kindEl.textContent = kind;
+nameEl.textContent = name;
+posEl.textContent = ring.indexOf(item) + 1 + ' / ' + ring.length;
+panel.setAttribute('aria-label', name);
+}
+function drawer() {
+behind(!!S.sel);
+if (!S.sel) return drawerEl.replaceChildren();
+const { item, ring } = S.sel;
+const a = about(item);
+const step = (d, id) => () => {
+const now = S.sel.ring;
+S.sel = { item: now[(now.indexOf(S.sel.item) + d + now.length) % now.length], ring: now };
+S.edit = false;
+drawer();
+focusOn(id);
+};
+const kv = a.kv.filter(([, v]) => v && v !== NONE);
+title();
+panel.replaceChildren(
+el('div', { class: 'bp-p-head' }, el('div', { class: 'bp-p-id' }, kindEl, nameEl), el('div', { class: 'bp-p-nav' }, ring.includes(item) && ring.length > 1 ? [ibtn('bp-prev', '‹', 'Previous', step(-1, 'bp-prev')), posEl, ibtn('bp-next', '›', 'Next', step(1, 'bp-next'))] : null, ibtn('bp-close', '×', 'Close', closeDrawer))),
+el(
+'div',
+{ class: 'bp-p-body' },
+a.desc || kv.length ? el('div', { class: 'bp-dsum bp-sumblock' }, el('p', { class: 'bp-sumdesc', text: stops(a.desc) }), kv.length ? kvList(kv) : null) : null,
+a.secs.filter(Boolean).map(([name, n, body]) => fold('dsec', 'd-' + name, [el('span', { text: name }), n == null ? null : el('span', { class: 'bp-dsec-n', text: count(n) })], body, drawer)),
+a.foot ? el('div', { class: 'bp-acts bp-dfoot' }, a.foot) : null,
+),
+);
+if (panel.parentElement !== drawerEl) drawerEl.replaceChildren(scrim, panel);
+}
+const barText = el('span', { role: 'status' });
+const barPre = el('pre', { class: 'bp-pre', hidden: true });
+const barCopy = copier('Copy for Claude', paste, barPre);
+const barEl = el('div', { class: 'bp-bar', hidden: true }, barText, barCopy, barPre);
+function bar() {
+const n = pending();
+barEl.hidden = !n;
+barText.textContent = n ? count(n) + (n === 1 ? ' change is' : ' changes are') + ' on this page only. Paste ' + (n === 1 ? 'it' : 'them') + ' to Claude to keep ' + (n === 1 ? 'it' : 'them') + '.' : '';
+barCopy.textContent = 'Copy for Claude';
+barPre.hidden = true;
+}
+const PAGES = [['summary', 'Executive Summary', 'summary', summaryPage], ['map', 'Organization Map', 'map', mapPage], ['hubs', 'Hubs', 'hubs', hubsPage], ['about', 'About', 'about', aboutPage]];
+const cards = PAGES.map(([key, text, ic]) => el('button', { type: 'button', class: 'bp-navcard', onclick: () => go({ page: key }) }, icon(ic), el('span', { text })));
+function render() {
+PAGES.forEach(([key], i) => (S.page === key ? cards[i].setAttribute('aria-current', 'page') : cards[i].setAttribute('aria-current', 'false')));
+view.replaceChildren(PAGES.find(([key]) => key === S.page)[3]());
+}
+const ctx = start('This page is Blank. Ask Claude to fill it with your own records: your companies and who holds each, teams and who leads each, people and who they report to, sites, customers, suppliers and projects, with the file each comes from. Or open the grid on the Organization Map page and type your structure in yourself.');
+if (ctx) {
+const col = ctx.collections;
+const ed = isObj(ctx.data.edits) ? ctx.data.edits : {};
+const kept = (v, ok) => list(v).filter(ok).map((x) => ({ ...x }));
+F = { entities: list(col.legalEntities), teams: list(col.teams) };
+D = { company: ctx.company, people: list(col.people), sites: list(col.sites), workforce: isObj(col.workforce) ? col.workforce : null, holders: list(col.shareholders), customers: list(col.customers), suppliers: list(col.suppliers), projects: list(col.projects) };
+E = { units: kept(ed.units, (e) => str(e.id)), hubs: kept(ed.hubs, (h) => str(h.name) && HUB_TYPES.includes(h.type)), docs: kept(ed.docs, (d) => str(d.id)) };
+derive();
+E0 = JSON.parse(JSON.stringify(E));
+document.addEventListener('keydown', (e) => e.key === 'Escape' && S.sel && closeDrawer());
+mapEl.append(el('p', { class: 'bp-lede', text: 'One map of how we run: our structure, then the Hubs that would manage our data, from teams to sites to projects. Share what you have with Claude and it sorts each file into the right place.' }), el('nav', { class: 'bp-nav', 'aria-label': 'Pages of the map' }, cards), view, drawerEl, barEl);
+render();
+}
+})();
+</script>
+</body>
+</html>

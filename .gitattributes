@@ -1,0 +1,2 @@
+# Pages are served byte for byte: no line-ending conversion.
+*.html -text
